@@ -75,6 +75,29 @@ function refreshIndex(option, testedRules, sourceRules, updateRuleIndex) {
   }
 }
 
+function validateSourcedRules(records, definitions, tested, sourced) {
+  const published = new Set(tested.map(({ id }) => id));
+  for (const { id, history } of sourced) {
+    if (published.has(id)) throw new Error("Rule appears in both histories: " + id);
+    const current = history.at(-1);
+    if (records.get(current.adr).record.status !== "implemented") throw new Error("Superseded current decision for " + id);
+    if (Object.keys(current.answers).length !== Object.keys(definitions[id].questions).length)
+      throw new Error("Incomplete current answers for " + id);
+    definitions[id].evidenceLabel = "Repository source";
+  }
+}
+
+function countPublishedDecisions(records, definitions, rules) {
+  const covered = new Set(rules.flatMap(({ history }) => history.map(({ adr }) => adr)));
+  const referencedRules = new Set(rules.map(({ id }) => id));
+  for (const { record } of records.values()) {
+    if (["implemented", "superseded"].includes(record.status) && !covered.has(record.id)) throw new Error("Missing rule for " + record.id);
+    for (const rule of record.rules ?? []) referencedRules.add(rule.id);
+  }
+  if (Object.keys(definitions).some((id) => !referencedRules.has(id))) throw new Error("The vocabulary contains an unused rule.");
+  return covered.size;
+}
+
 async function replay(templateDir, option) {
   const template = pathToFileURL(resolve(templateDir, "scripts") + "/");
   const load = (file) => import(new URL(file + ".mjs", template));
@@ -97,24 +120,9 @@ async function replay(templateDir, option) {
     Object.entries(portable.projectRules).map(([id, rule]) => [id, { ...rule, evidenceLabel: "Verification" }]),
   );
   const sourced = resolveRuleHistories(sourcedRevisions(records, definitions));
-  const published = new Set(portable.rules.map(({ id }) => id));
-  for (const { id, history } of sourced) {
-    if (published.has(id)) throw new Error("Rule appears in both histories: " + id);
-    const current = history.at(-1);
-    if (records.get(current.adr).record.status !== "implemented") throw new Error("Superseded current decision for " + id);
-    if (Object.keys(current.answers).length !== Object.keys(definitions[id].questions).length)
-      throw new Error("Incomplete current answers for " + id);
-    definitions[id].evidenceLabel = "Repository source";
-  }
-
+  validateSourcedRules(records, definitions, portable.rules, sourced);
   const rules = [...portable.rules, ...sourced].sort((a, b) => a.id.localeCompare(b.id, "en"));
-  const covered = new Set(rules.flatMap(({ history }) => history.map(({ adr }) => adr)));
-  const referencedRules = new Set(rules.map(({ id }) => id));
-  for (const { record } of records.values()) {
-    if (["implemented", "superseded"].includes(record.status) && !covered.has(record.id)) throw new Error("Missing rule for " + record.id);
-    for (const rule of record.rules ?? []) referencedRules.add(rule.id);
-  }
-  if (Object.keys(definitions).some((id) => !referencedRules.has(id))) throw new Error("The vocabulary contains an unused rule.");
+  const publishedCount = countPublishedDecisions(records, definitions, rules);
 
   if (option === "--check" || option === "--write-index") {
     refreshIndex(
@@ -123,7 +131,7 @@ async function replay(templateDir, option) {
       renderRuleIndex(sourced, definitions, directory),
       updateRuleIndex,
     );
-    return console.log(`${records.size} ADR records. ${covered.size} published decisions, ${rules.length} rule histories.`);
+    return console.log(`${records.size} ADR records. ${publishedCount} published decisions, ${rules.length} rule histories.`);
   }
   if (option === "--json") return console.log(JSON.stringify({ ...portable, rules }, null, 2));
   const matches = option ? rules.filter(({ id, history }) => id === option || history.some(({ adr }) => adr === option)) : rules;

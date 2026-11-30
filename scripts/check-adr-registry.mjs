@@ -53,6 +53,27 @@ function recordFields(content) {
   return fields;
 }
 
+function validDecisionDate(date) {
+  if (!/^\d{4}-\d{2}-\d{2}$/u.test(date ?? "")) return false;
+  const time = Date.parse(date);
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === date;
+}
+
+function lifecycleErrors(fields, directory) {
+  const errors = [];
+  const statuses = directory === "implemented" ? ["implemented", "superseded"] : [directory];
+  if (!statuses.includes(scalar(fields.get("status")))) {
+    errors.push(`status must be ${statuses.join(" or ")}`);
+  }
+  if (fields.has("recordedStatus") && (directory !== "implemented" || scalar(fields.get("recordedStatus")) !== "accepted")) {
+    errors.push("recordedStatus may only preserve the accepted label in the implemented log");
+  }
+  if ((directory !== "proposed" || fields.has("date")) && !validDecisionDate(scalar(fields.get("date")))) {
+    errors.push("expected a valid YYYY-MM-DD decision date");
+  }
+  return errors;
+}
+
 function metadataErrors(fields, directory, id) {
   const errors = [];
   const schema = fields.get("adrSchema");
@@ -61,21 +82,7 @@ function metadataErrors(fields, directory, id) {
   for (const field of ["title", "context", "decision"]) {
     if (!scalar(fields.get(field))?.trim()) errors.push(`missing ADR ${field}`);
   }
-  const status = scalar(fields.get("status"));
-  if (status !== directory && !(directory === "implemented" && status === "superseded")) {
-    errors.push(`status must be ${directory === "implemented" ? "implemented or superseded" : directory}`);
-  }
-  if (fields.has("recordedStatus") && (directory !== "implemented" || scalar(fields.get("recordedStatus")) !== "accepted")) {
-    errors.push("recordedStatus may only preserve the accepted label in the implemented log");
-  }
-  const date = scalar(fields.get("date"));
-  if (directory !== "proposed" || fields.has("date")) {
-    const time = Date.parse(date ?? "");
-    if (!/^\d{4}-\d{2}-\d{2}$/u.test(date ?? "") || !Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== date) {
-      errors.push("expected a valid YYYY-MM-DD decision date");
-    }
-  }
-  return errors;
+  return errors.concat(lifecycleErrors(fields, directory));
 }
 
 function relationErrors(fields, id, ids) {

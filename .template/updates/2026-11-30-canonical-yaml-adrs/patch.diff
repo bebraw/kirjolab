@@ -1,5 +1,5 @@
 diff --git a/scripts/check-adr-registry.mjs b/scripts/check-adr-registry.mjs
-index 1aacda1d..a8094706 100644
+index 1aacda1d..eac3eb30 100644
 --- a/scripts/check-adr-registry.mjs
 +++ b/scripts/check-adr-registry.mjs
 @@ -1,6 +1,8 @@
@@ -11,7 +11,7 @@ index 1aacda1d..a8094706 100644
 
  const projectRoot = new URL("..", import.meta.url);
  const adrDirectories = ["proposed", "accepted", "implemented"];
-@@ -13,103 +15,143 @@ export async function adrRegistryErrors(root = projectRoot) {
+@@ -13,103 +15,150 @@ export async function adrRegistryErrors(root = projectRoot) {
 
    for (const directory of adrDirectories) {
      const directoryUrl = new URL(`${directory}/`, adrRoot);
@@ -59,6 +59,27 @@ index 1aacda1d..a8094706 100644
 +  return fields;
 +}
 +
++function validDecisionDate(date) {
++  if (!/^\d{4}-\d{2}-\d{2}$/u.test(date ?? "")) return false;
++  const time = Date.parse(date);
++  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === date;
++}
++
++function lifecycleErrors(fields, directory) {
++  const errors = [];
++  const statuses = directory === "implemented" ? ["implemented", "superseded"] : [directory];
++  if (!statuses.includes(scalar(fields.get("status")))) {
++    errors.push(`status must be ${statuses.join(" or ")}`);
++  }
++  if (fields.has("recordedStatus") && (directory !== "implemented" || scalar(fields.get("recordedStatus")) !== "accepted")) {
++    errors.push("recordedStatus may only preserve the accepted label in the implemented log");
++  }
++  if ((directory !== "proposed" || fields.has("date")) && !validDecisionDate(scalar(fields.get("date")))) {
++    errors.push("expected a valid YYYY-MM-DD decision date");
++  }
++  return errors;
++}
++
 +function metadataErrors(fields, directory, id) {
 +  const errors = [];
 +  const schema = fields.get("adrSchema");
@@ -67,21 +88,7 @@ index 1aacda1d..a8094706 100644
 +  for (const field of ["title", "context", "decision"]) {
 +    if (!scalar(fields.get(field))?.trim()) errors.push(`missing ADR ${field}`);
 +  }
-+  const status = scalar(fields.get("status"));
-+  if (status !== directory && !(directory === "implemented" && status === "superseded")) {
-+    errors.push(`status must be ${directory === "implemented" ? "implemented or superseded" : directory}`);
-+  }
-+  if (fields.has("recordedStatus") && (directory !== "implemented" || scalar(fields.get("recordedStatus")) !== "accepted")) {
-+    errors.push("recordedStatus may only preserve the accepted label in the implemented log");
-+  }
-+  const date = scalar(fields.get("date"));
-+  if (directory !== "proposed" || fields.has("date")) {
-+    const time = Date.parse(date ?? "");
-+    if (!/^\d{4}-\d{2}-\d{2}$/u.test(date ?? "") || !Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== date) {
-+      errors.push("expected a valid YYYY-MM-DD decision date");
-+    }
-+  }
-+  return errors;
++  return errors.concat(lifecycleErrors(fields, directory));
 +}
 +
 +function relationErrors(fields, id, ids) {
