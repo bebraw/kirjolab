@@ -58,7 +58,7 @@ advisory hints; it has no candidate creation or apply action.
   initial OpenAI-compatible HTTP adapter.
 - `analyzeParagraph` is a separate observational capability used by
   [Outline & hints](../manuscript-map/spec.md), under
-  [ADR-246](../../docs/adrs/implemented/ADR-246-place-live-outline-and-hints-in-context.md).
+  [ADR-246](../../docs/adrs/implemented/ADR-246-place-live-outline-and-hints-in-context.yaml).
   It reuses the configured provider and connection settings, including existing
   companion paths. It accepts the active paragraph (at most 8,000 characters),
   section title (500), and previous and next paragraphs (2,000 each); it never
@@ -77,7 +77,7 @@ advisory hints; it has no candidate creation or apply action.
   pending, current, stale, unclear, failed, and unavailable states. Enablement,
   results, and retries write neither candidates nor canonical project state.
 - `summarizeOutline` is a separate observational capability under
-  [ADR-254](../../docs/adrs/implemented/ADR-254-summarize-the-manuscript-outline-on-demand.md).
+  [ADR-254](../../docs/adrs/implemented/ADR-254-summarize-the-manuscript-outline-on-demand.yaml).
   Each request sends a heading title (up to 500 characters) and at most 12
   ordered inputs. Prose inputs are at most 8,000 characters each and 12,000
   combined. Synthesis inputs are validated summaries of at most 240

@@ -13,7 +13,7 @@ Use this file for global constraints. Use feature specs under `specs/` for domai
   source ZIPs into validated native project metadata in memory and reuse
   the established import pipeline. Source ZIP tolerance never weakens native
   manifest integrity, path safety, retained content limits, ownership, or
-  cleanup. See [ADR-243](docs/adrs/implemented/ADR-243-guide-project-creation-and-normalize-source-archives.md).
+  cleanup. See [ADR-243](docs/adrs/implemented/ADR-243-guide-project-creation-and-normalize-source-archives.yaml).
 
 - Keep Kirjolab's platform setup lightweight and reviewable. Preserve reusable
   maintenance conventions without weakening product-specific contracts.
@@ -48,7 +48,7 @@ Use this file for global constraints. Use feature specs under `specs/` for domai
 - Treat repo documentation as living context that should evolve with the code.
 - Treat architectural decisions as explicit records, not implicit tribal knowledge.
 - Treat specs and ADRs as the durable source of truth for expected behavior and architectural intent. Code, including AI-generated code, is only acceptable when it matches those documents or updates them intentionally in the same change set.
-- Add or update an ADR in `docs/adrs/` whenever a change introduces or changes a lasting architectural constraint, selects between credible architectural alternatives, or replaces an earlier decision. Keep drafts in `docs/adrs/proposed/`, approved-but-not-yet-implemented decisions in `docs/adrs/accepted/`, and implemented decisions in `docs/adrs/implemented/`.
+- Record each lasting constraint, choice between credible architectural alternatives, or replacement of an earlier decision in one numbered YAML file under `docs/adrs/`. Move that file through the proposed, accepted and implemented directories as its lifecycle changes. Its prose, metadata and rule history share a stable ADR ID. [Decision log](docs/adrs/README.md) · [ADR-257](docs/adrs/implemented/ADR-257-store-canonical-yaml-decisions.yaml)
 - Create or update the relevant feature spec in `specs/` in the same change set whenever feature behavior, contracts, workflows, or regression guardrails change.
 - Keep optional multi-session discovery maps under
   `docs/wayfinding/<effort>.md`. Treat them as working context rather than
@@ -110,8 +110,8 @@ Use this file for global constraints. Use feature specs under `specs/` for domai
   server and its stateless HTTP handler directly, with explicit Host validation
   and the existing authenticated exact-origin boundary. Retain patched Zod only for upstream compatibility,
   with no application Zod imports. See
-  [ADR-248](docs/adrs/implemented/ADR-248-use-valibot-for-corpus-mcp-schemas.md) and
-  [ADR-253](docs/adrs/implemented/ADR-253-use-the-mcp-sdk-handler-directly.md).
+  [ADR-248](docs/adrs/implemented/ADR-248-use-valibot-for-corpus-mcp-schemas.yaml) and
+  [ADR-253](docs/adrs/implemented/ADR-253-use-the-mcp-sdk-handler-directly.yaml).
 - Reuse the dependency-free unknown-value guard when a handwritten trust
   boundary only needs the shared plain-record rule: a non-null object that is
   not an array. Do not duplicate that semantic locally or introduce a schema
@@ -782,7 +782,7 @@ Use this file for global constraints. Use feature specs under `specs/` for domai
   newer or undated image
   references or removal checkpoints, and PDFs; report legacy gaps in backup status, recovery drills,
   and scheduled warnings. See
-  [ADR-244](docs/adrs/implemented/ADR-244-report-unavailable-legacy-history-images.md).
+  [ADR-244](docs/adrs/implemented/ADR-244-report-unavailable-legacy-history-images.yaml).
 - Store one immutable R2 PDF blob per verified SHA-256 digest across Libraries
   and projects. Keep Library artifact and project PDF identities separate; the
   digest-keyed Durable Object tracks their references, reconciles incomplete
@@ -1135,7 +1135,7 @@ Use this file for global constraints. Use feature specs under `specs/` for domai
   filtering to current project links while standalone Library intake and
   browsing remain private and project-independent. These scopes are ephemeral
   view state; canonical references remain Library-owned under
-  [ADR-242](./docs/adrs/implemented/ADR-242-scope-reference-imports-to-active-project.md).
+  [ADR-242](./docs/adrs/implemented/ADR-242-scope-reference-imports-to-active-project.yaml).
 - Keep portable-archive selection and restore transport, duplicate-submit
   gating, local error state, and refresh-pending state in the Lit Library tools
   menu. Let it apply archived-reference visibility locally and emit only the
@@ -1234,13 +1234,13 @@ Use this file for global constraints. Use feature specs under `specs/` for domai
   Keep these delivery copies and bearer
   records out of portable exports and owner-backup projections, and never let
   a PDF bearer authorize Library or project APIs. See
-  [ADR-249](docs/adrs/implemented/ADR-249-share-immutable-annotated-pdf-copies.md).
+  [ADR-249](docs/adrs/implemented/ADR-249-share-immutable-annotated-pdf-copies.yaml).
 - Resolve the authoritative current PDF object graph before annotated export
   or sharing. Follow bounded cross-reference revisions, retain active compressed
   objects, and remove stale object streams before the editing parser loads the
   document. Reject unsupported structure before publication. Validate all page
   text and fonts with an independent reader in compatibility regressions; see
-  [ADR-250](docs/adrs/implemented/ADR-250-resolve-current-pdf-objects-before-editing.md).
+  [ADR-250](docs/adrs/implemented/ADR-250-resolve-current-pdf-objects-before-editing.yaml).
 - Anonymous PDF review export is an explicit owner-only download. Apply author
   removal to embedded and newly rendered annotations, remove ordinary and XMP
   metadata, and fully serialize only the reachable sanitized object graph.
@@ -1249,7 +1249,7 @@ Use this file for global constraints. Use feature specs under `specs/` for domai
   comment text, geometry, and reply links, reject unsupported text preservation,
   and use a neutral filename. Visible-content redaction is outside this
   metadata operation. See
-  [ADR-251](docs/adrs/implemented/ADR-251-rewrite-anonymous-pdf-reviews.md).
+  [ADR-251](docs/adrs/implemented/ADR-251-rewrite-anonymous-pdf-reviews.yaml).
 - Keep authenticated member listing and invitation plus read-only and edit-link
   status, creation, and revocation inside the bounded sharing Lit component.
   Validate responses there and bind the sibling trigger and global toast owner
@@ -1672,7 +1672,7 @@ Use this file for global constraints. Use feature specs under `specs/` for domai
   spread layouts, fit, zoom, rotation, and bounded page rendering. Load its
   module and CSS when the reader opens. Keep the display runtime, viewer,
   styles, and worker version matched. Keep routes, controls, and evidence
-  overlays in Kirjolab as described in [ADR-256](docs/adrs/implemented/ADR-256-use-pdfjs-viewer-components.md).
+  overlays in Kirjolab as described in [ADR-256](docs/adrs/implemented/ADR-256-use-pdfjs-viewer-components.yaml).
 - Preserve the PDF reader's older-browser baseline in both generated PDF.js
   assets with a shared conditional `Promise.withResolvers` shim; preserve
   native implementations and load the shim with the lazy PDF runtime.
@@ -1960,7 +1960,7 @@ Use this file for global constraints. Use feature specs under `specs/` for domai
   belongs in the Library action row or the private PDF control rail, with each
   trigger taking normal layout space in its active surface. Do not position shell recovery
   controls over unrelated actions or add overlay-specific clearance offsets.
-  See [ADR-252](docs/adrs/implemented/ADR-252-place-navigation-restore-in-surface-controls.md).
+  See [ADR-252](docs/adrs/implemented/ADR-252-place-navigation-restore-in-surface-controls.yaml).
 - Allow the ancillary project rail to resize only on desktop, persist its
   bounded width as a cross-project browser-local preference, and contract its
   effective maximum before either primary document surface loses its readable
@@ -2004,8 +2004,8 @@ Use this file for global constraints. Use feature specs under `specs/` for domai
   content and keep them in browser memory. These observations create
   no candidate and have no apply action; all proposed canonical changes retain
   their existing review boundary. See
-  [ADR-246](docs/adrs/implemented/ADR-246-place-live-outline-and-hints-in-context.md)
-  and [ADR-254](docs/adrs/implemented/ADR-254-summarize-the-manuscript-outline-on-demand.md).
+  [ADR-246](docs/adrs/implemented/ADR-246-place-live-outline-and-hints-in-context.yaml)
+  and [ADR-254](docs/adrs/implemented/ADR-254-summarize-the-manuscript-outline-on-demand.yaml).
 - Keep project-file quick open bounded to transient client-side path filtering
   over the authorized workspace snapshot. It may reveal the Files rail and
   select a file, but must not introduce a global command registry or persist
@@ -2176,7 +2176,7 @@ Use this file for global constraints. Use feature specs under `specs/` for domai
   requirements, with an aligned client/server/core graph and no MCP peer
   overrides. Validate graph changes through the production audit, TypeScript,
   MCP contracts, Workers tests, and native CI. See
-  [ADR-247](docs/adrs/implemented/ADR-247-retire-mcp-peer-overrides.md).
+  [ADR-247](docs/adrs/implemented/ADR-247-retire-mcp-peer-overrides.yaml).
 - Keep `npm audit` as the full-tree runtime dependency gate and fail closed
   locally and on pushes to `main`. Pull-request CI may accept only an exhausted,
   recognized npm registry transport failure after the same job has passed

@@ -39,7 +39,7 @@ changing their canonical data, selector, authorization, or rendering contracts.
   retains research questions, diary, and reviewer-response workflows. Preview
   and the outline share Context and are not displayed simultaneously. See
   [manuscript map](../manuscript-map/spec.md) and
-  [ADR-246](../../docs/adrs/implemented/ADR-246-place-live-outline-and-hints-in-context.md).
+  [ADR-246](../../docs/adrs/implemented/ADR-246-place-live-outline-and-hints-in-context.yaml).
 - In standalone Library mode, the permanent Library tab remains the active
   logical destination, but its visual label is omitted because primary
   navigation already identifies Library. Open private-resource tabs and resource

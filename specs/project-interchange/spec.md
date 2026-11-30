@@ -6,7 +6,7 @@
 
 Researchers can export the current working project and import it into another
 account or deployment without reconstructing reference links or evidence.
-[ADR-241](../../docs/adrs/implemented/ADR-241-add-lossless-native-project-archives.md)
+[ADR-241](../../docs/adrs/implemented/ADR-241-add-lossless-native-project-archives.yaml)
 defines the native interchange boundary.
 
 ### Contract
@@ -128,7 +128,7 @@ with retry available. The imported project opens with references already linked.
   The preview digest binds these choices as well as the archive and Library
   matches. Confirmation repeats normalization and rejects changed setup.
 
-[ADR-243](../../docs/adrs/implemented/ADR-243-guide-project-creation-and-normalize-source-archives.md)
+[ADR-243](../../docs/adrs/implemented/ADR-243-guide-project-creation-and-normalize-source-archives.yaml)
 records the creation and source normalization boundary.
 
 ## Verification

@@ -5,10 +5,10 @@
   "risk": "medium",
   "supersedes": [],
   "adrs": [
-    "docs/adrs/implemented/ADR-011-upgrade-runtime-baseline-to-node-24.md",
-    "docs/adrs/implemented/ADR-033-add-advisory-fallow-diagnostics.md",
-    "docs/adrs/implemented/ADR-052-test-durable-objects-in-workers-runtime.md",
-    "docs/adrs/implemented/ADR-247-retire-mcp-peer-overrides.md"
+    "docs/adrs/implemented/ADR-011-upgrade-runtime-baseline-to-node-24.yaml",
+    "docs/adrs/implemented/ADR-033-add-advisory-fallow-diagnostics.yaml",
+    "docs/adrs/implemented/ADR-052-test-durable-objects-in-workers-runtime.yaml",
+    "docs/adrs/implemented/ADR-247-retire-mcp-peer-overrides.yaml"
   ],
   "touches": [
     "package.json",

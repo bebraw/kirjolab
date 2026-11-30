@@ -1,6 +1,8 @@
 import { readFile, readdir } from "node:fs/promises";
+import { posix } from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
+import { parsers } from "prettier/plugins/yaml";
 
 const projectRoot = new URL("..", import.meta.url);
 const adrDirectories = ["proposed", "accepted", "implemented"];
@@ -13,101 +15,148 @@ export async function adrRegistryErrors(root = projectRoot) {
 
   for (const directory of adrDirectories) {
     const directoryUrl = new URL(`${directory}/`, adrRoot);
-    for (const name of (await readdir(directoryUrl)).filter((entry) => entry.endsWith(".md")).sort()) {
-      records.push({
-        content: await readFile(new URL(name, directoryUrl), "utf8"),
-        directory,
-        name,
-      });
+    const entries = await readdir(directoryUrl, { withFileTypes: true });
+    for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name, "en"))) {
+      if (!/\.(md|ya?ml)$/iu.test(entry.name) && !entry.name.startsWith("ADR-")) continue;
+      const content = entry.isFile() && filenamePattern.test(entry.name) ? await readFile(new URL(entry.name, directoryUrl), "utf8") : "";
+      records.push({ directory, name: entry.name, content });
     }
   }
 
   return validateAdrRegistry(records, index);
 }
 
-export function validateAdrRegistry(records, index) {
-  const errors = [];
-  const ids = new Map();
-  const names = new Set(records.map(({ name }) => name));
-  const indexedTargets = [...index.matchAll(/^\| \[ADR-\d{3}\]\((\.\/[^)]+)\)/gmu)].map((match) => match[1]);
+const relations = ["amends", "amendedBy", "supersedes", "supersededBy", "partiallySupersedes", "partiallySupersededBy"];
+const filenamePattern = /^(ADR-\d{3,})-[a-z0-9]+(?:-[a-z0-9]+)*\.yaml$/u;
+const scalarTypes = new Set(["plain", "quoteSingle", "quoteDouble", "blockLiteral", "blockFolded"]);
 
-  for (const record of records) {
-    const id = adrId(record.name);
-    if (!id) {
-      errors.push(`${record.directory}/${record.name}: filename must match ADR-NNN-kebab-title.md`);
-      continue;
-    }
-    const previous = ids.get(id);
-    if (previous) errors.push(`ADR-${id}: duplicate identifiers in ${previous} and ${record.directory}/${record.name}`);
-    else ids.set(id, `${record.directory}/${record.name}`);
-    errors.push(...recordErrors(record, id, names, indexedTargets));
+// Prettier exposes the YAML syntax tree. Inspect root fields, so an example
+// in a Markdown prose block can never supply the record's identity or status.
+function scalar(node) {
+  return node && !node.tag && scalarTypes.has(node.type) ? node.value : undefined;
+}
+
+function recordFields(content) {
+  const { children } = parsers.yaml.parse(content, {});
+  const body = children[0]?.children.find((child) => child.type === "documentBody");
+  const mapping = body?.children[0];
+  if (children.length !== 1 || !["mapping", "flowMapping"].includes(mapping?.type)) {
+    throw new Error("expected one YAML document containing an ADR mapping");
   }
+  const fields = new Map();
+  for (const item of mapping.children) {
+    const [key, value] = item.children;
+    const name = scalar(key.children[0]);
+    if (!name || fields.has(name)) throw new Error(`invalid or duplicate ADR field: ${name ?? "(non-scalar key)"}`);
+    fields.set(name, value.children[0]);
+  }
+  return fields;
+}
 
+function validDecisionDate(date) {
+  if (!/^\d{4}-\d{2}-\d{2}$/u.test(date ?? "")) return false;
+  const time = Date.parse(date);
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === date;
+}
+
+function lifecycleErrors(fields, directory) {
+  const errors = [];
+  const statuses = directory === "implemented" ? ["implemented", "superseded"] : [directory];
+  if (!statuses.includes(scalar(fields.get("status")))) {
+    errors.push(`status must be ${statuses.join(" or ")}`);
+  }
+  if (fields.has("recordedStatus") && (directory !== "implemented" || scalar(fields.get("recordedStatus")) !== "accepted")) {
+    errors.push("recordedStatus may only preserve the accepted label in the implemented log");
+  }
+  if ((directory !== "proposed" || fields.has("date")) && !validDecisionDate(scalar(fields.get("date")))) {
+    errors.push("expected a valid YYYY-MM-DD decision date");
+  }
   return errors;
 }
 
-function adrId(name) {
-  return /^ADR-(\d{3})-[a-z0-9-]+\.md$/u.exec(name)?.[1];
-}
-
-function recordErrors(record, id, names, indexedTargets) {
-  return [
-    ...headingErrors(record, id),
-    ...statusErrors(record),
-    ...dateErrors(record, id),
-    ...indexErrors(record, indexedTargets),
-    ...linkErrors(record, names),
-  ];
-}
-
-function headingErrors(record, id) {
-  const heading = /^# ADR-(\d{3}): .+$/mu.exec(record.content);
-  return heading?.[1] === id ? [] : [`${record.directory}/${record.name}: heading must use ADR-${id}`];
-}
-
-function statusErrors(record) {
-  const status = /^\*\*Status:\*\* (.+)$/mu.exec(record.content)?.[1];
-  const path = `${record.directory}/${record.name}`;
-  if (!status) return [`${path}: missing single-line ADR status`];
-  if (record.directory === "proposed" && status !== "Proposed") return [`${path}: proposed ADR must have Proposed status`];
-  if (record.directory === "accepted" && status !== "Accepted") return [`${path}: accepted ADR must have Accepted status`];
-  if (record.directory === "implemented" && status === "Proposed") return [`${path}: implemented ADR cannot have Proposed status`];
-  if (record.directory === "implemented" && !isImplementedStatus(status, record.content)) {
-    return [`${path}: implemented ADR must have Accepted, Implemented, or a supersession status`];
+function metadataErrors(fields, directory, id) {
+  const errors = [];
+  const schema = fields.get("adrSchema");
+  if (schema?.type !== "plain" || scalar(schema) !== "1") errors.push("adrSchema must be 1");
+  if (scalar(fields.get("id")) !== id) errors.push(`id must be ${id}`);
+  for (const field of ["title", "context", "decision"]) {
+    if (!scalar(fields.get(field))?.trim()) errors.push(`missing ADR ${field}`);
   }
-  return [];
+  return errors.concat(lifecycleErrors(fields, directory));
 }
 
-function isImplementedStatus(status, content) {
-  if (status === "Accepted" || status === "Implemented") return true;
-  const target = String.raw`(?:ADR-\d{3}|\[ADR-\d{3}\]\(\.\/ADR-\d{3}-[a-z0-9-]+\.md\))`;
-  const targets = String.raw`${target}(?: and ${target})*`;
-  if (new RegExp(String.raw`^(?:Partially superseded by|Superseded by) ${targets}$`, "u").test(status)) return true;
-  if (/^(?:Partially superseded by|Superseded by)$/u.test(status)) {
-    return new RegExp(String.raw`^\*\*Status:\*\* ${status}\n${target}`, "mu").test(content);
+function relationErrors(fields, id, ids) {
+  const errors = [];
+  for (const field of relations) {
+    if (!fields.has(field)) continue;
+    const list = fields.get(field);
+    if (!["sequence", "flowSequence"].includes(list?.type) || !list.children.length) {
+      errors.push(`${field} must be a nonempty list of ADR identifiers`);
+      continue;
+    }
+    const seen = new Set();
+    for (const item of list.children) {
+      const related = scalar(item.children[0]);
+      if (!ids.has(related) || related === id || seen.has(related))
+        errors.push(`invalid related ADR ${related ?? "(non-scalar)"} in ${field}`);
+      seen.add(related);
+    }
   }
-  return new RegExp(String.raw`^Implemented; [a-z0-9 -]+ superseded by ${targets}$`, "iu").test(status);
+  return errors;
 }
 
-function dateErrors(record, id) {
-  return id === "000" || /^\*\*Date:\*\* \d{4}-\d{2}-\d{2}$/mu.test(record.content)
-    ? []
-    : [`${record.directory}/${record.name}: missing YYYY-MM-DD decision date`];
+function brokenLinks(text, directory, paths, source) {
+  const errors = [];
+  for (const [, target] of text.matchAll(/\]\(<?([^<>\s)#]*\bADR-\d{3,}-[^<>\s)#]+\.(?:md|ya?ml))(?:#[^)>\s]*)?>?\)/gu)) {
+    if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/iu.test(target)) continue;
+    const resolved = posix.relative("/docs/adrs", posix.resolve("/docs/adrs", directory, target));
+    if (!paths.has(resolved)) errors.push(`${source}: broken ADR link to ${target}`);
+  }
+  return errors;
 }
 
-function indexErrors(record, indexedTargets) {
-  const path = `${record.directory}/${record.name}`;
-  const target = `./${path}`;
-  const count = indexedTargets.filter((candidate) => candidate === target).length;
-  return count === 1 ? [] : [`${path}: ADR index must reference the record exactly once (found ${count})`];
+function indexEntries(index, paths, errors) {
+  const indexed = new Map();
+  const tableEntry = /^\|\s*\[(ADR-\d{3,})\]\(([^)]+)\)/gmu;
+  for (const [, label, target] of index.matchAll(tableEntry)) {
+    const path = posix.normalize(target);
+    if (!paths.has(path)) errors.push(`ADR index: missing record at ${target}`);
+    if (label !== filenamePattern.exec(posix.basename(path))?.[1]) errors.push(`ADR index: ${label} does not match ${target}`);
+    indexed.set(path, (indexed.get(path) ?? 0) + 1);
+  }
+  errors.push(...brokenLinks(index.replace(tableEntry, ""), "", paths, "ADR index"));
+  return indexed;
 }
 
-function linkErrors(record, names) {
-  const path = `${record.directory}/${record.name}`;
-  return [...record.content.matchAll(/\]\(\.\/(ADR-\d{3}-[a-z0-9-]+\.md)(?:#[^)]+)?\)/gu)]
-    .map((match) => match[1])
-    .filter((name) => !names.has(name))
-    .map((name) => `${path}: broken ADR link to ${name}`);
+export function validateAdrRegistry(records, index) {
+  const errors = [];
+  const ids = new Map();
+  const paths = new Set(records.map(({ directory, name }) => `${directory}/${name}`));
+  const indexed = indexEntries(index, paths, errors);
+  for (const { directory, name } of records) {
+    const path = `${directory}/${name}`;
+    const id = filenamePattern.exec(name)?.[1];
+    if (!id) errors.push(`${path}: filename must match ADR-NNN-kebab-title.yaml`);
+    else if (ids.has(id)) errors.push(`${id}: duplicate identifiers in ${ids.get(id)} and ${path}`);
+    else ids.set(id, path);
+  }
+  for (const record of records) {
+    const { directory, name, content } = record;
+    const path = `${directory}/${name}`;
+    const id = filenamePattern.exec(name)?.[1];
+    if (!id) continue;
+    try {
+      const fields = recordFields(content);
+      for (const message of [...metadataErrors(fields, directory, id), ...relationErrors(fields, id, ids)]) {
+        errors.push(`${path}: ${message}`);
+      }
+    } catch (error) {
+      errors.push(`${path}: ${error.message.split("\n")[0]}`);
+    }
+    if (indexed.get(path) !== 1) errors.push(`${path}: ADR index must reference the record exactly once (found ${indexed.get(path) ?? 0})`);
+    errors.push(...brokenLinks(content, directory, paths, path));
+  }
+  return errors;
 }
 
 const entry = process.argv[1];

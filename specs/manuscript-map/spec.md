@@ -10,10 +10,10 @@ without treating advisory cues or model interpretations as scientific judgments.
 
 ### Architecture
 
-- [ADR-246](../../docs/adrs/implemented/ADR-246-place-live-outline-and-hints-in-context.md)
+- [ADR-246](../../docs/adrs/implemented/ADR-246-place-live-outline-and-hints-in-context.yaml)
   places the guide in the right Context pane. Research questions, diary, and
   reviewer-response workflows remain in the left Writing guide.
-- [ADR-254](../../docs/adrs/implemented/ADR-254-summarize-the-manuscript-outline-on-demand.md)
+- [ADR-254](../../docs/adrs/implemented/ADR-254-summarize-the-manuscript-outline-on-demand.yaml)
   adds a reverse-outline view with short AI summaries on the existing rows.
 - The domain analyzer derives heading hierarchy, paragraphs, counts, and local
   cues from composed Markdown. Prose before the first heading remains a root

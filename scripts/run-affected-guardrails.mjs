@@ -78,13 +78,15 @@ function runJavaScriptSyntaxCheckWhenNeeded(files) {
 }
 
 function runAdrCheckWhenNeeded(files) {
-  if (!files.some((file) => file.startsWith("docs/adrs/") || file === "scripts/check-adr-registry.mjs")) {
+  const validatorChanged = files.includes("scripts/check-adr-registry.mjs") || files.includes("scripts/check-adr-registry.test.mjs");
+  if (!validatorChanged && !files.some((file) => file.startsWith("docs/adrs/"))) {
     console.log("ADR registry check skipped: no affected ADR registry files.");
     return;
   }
 
   console.log("Checking the ADR registry because ADR records or validation changed...");
   run(repoRoot, "npm", ["run", "check:adrs"]);
+  if (validatorChanged) run(repoRoot, "node", ["--test", "scripts/check-adr-registry.test.mjs"]);
 }
 
 function runWorkerClientGuard(files) {

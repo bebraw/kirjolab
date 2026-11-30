@@ -77,7 +77,7 @@ not be operated under this production runbook or its recovery claims.
   and recovery-drill status always return the ledger, including an empty array.
   Restoring an original source object clears its gap and creates a complete
   binary copy on the next run. See
-  [ADR-244](../../docs/adrs/implemented/ADR-244-report-unavailable-legacy-history-images.md).
+  [ADR-244](../../docs/adrs/implemented/ADR-244-report-unavailable-legacy-history-images.yaml).
 - Owner manifests use `kirjolab-owner-backup-v3`. Independent reviews are a
   top-level owner collection beside workspaces. Each entry retains its catalog
   record, independent access and link ledger, exact revision seed, and a

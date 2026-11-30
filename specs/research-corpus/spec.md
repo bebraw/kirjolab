@@ -123,8 +123,8 @@ recreated by each consumer.
   Worker retains `/mcp` routing, Access authentication, and owner selection;
   the adapter explicitly validates Host and exact browser origins before
   protocol dispatch. See
-  [ADR-248](../../docs/adrs/implemented/ADR-248-use-valibot-for-corpus-mcp-schemas.md) and
-  [ADR-253](../../docs/adrs/implemented/ADR-253-use-the-mcp-sdk-handler-directly.md).
+  [ADR-248](../../docs/adrs/implemented/ADR-248-use-valibot-for-corpus-mcp-schemas.yaml) and
+  [ADR-253](../../docs/adrs/implemented/ADR-253-use-the-mcp-sdk-handler-directly.yaml).
 - Tool inputs reject extra keys and do not coerce types. Artifact ids and
   optional `after` cursors retain the existing UUID semantics: versions 1–8
   with the RFC variant, the nil UUID, and the lowercase maximum UUID. Optional
@@ -252,7 +252,7 @@ copy or dual write.
   dependency graph, production audit, TypeScript, MCP contracts,
   Workers tests, and native CI must pass before release; the stateless handler,
   Access authentication, and owner boundaries remain covered. See
-  [ADR-253](../../docs/adrs/implemented/ADR-253-use-the-mcp-sdk-handler-directly.md).
+  [ADR-253](../../docs/adrs/implemented/ADR-253-use-the-mcp-sdk-handler-directly.yaml).
 - Configuration validation proves the corpus Worker binds to the existing
   Reference Library namespace rather than creating a second namespace and
   rejects a corpus hostname that would replace either the canonical primary

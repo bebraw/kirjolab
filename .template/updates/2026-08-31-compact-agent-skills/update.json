@@ -4,7 +4,7 @@
   "status": "implemented",
   "risk": "medium",
   "supersedes": [],
-  "adrs": ["docs/adrs/implemented/ADR-231-target-a-compact-agent-skill-baseline.md"],
+  "adrs": ["docs/adrs/implemented/ADR-231-target-a-compact-agent-skill-baseline.yaml"],
   "touches": [
     ".codex/skills/",
     ".github/skills/",

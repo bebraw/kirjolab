@@ -1,0 +1,197 @@
+[
+  { "adr": "ADR-002", "id": "decision-documentation-threshold", "answers": { "policy": "lasting-choice" }, "sources": ["AGENTS.md"] },
+  { "adr": "ADR-003", "id": "feature-spec-completion", "answers": { "policy": "same-change-spec" }, "sources": ["AGENTS.md"] },
+  {
+    "adr": "ADR-003",
+    "id": "source-coverage-gate",
+    "answers": { "policy": "high-coverage" },
+    "sources": ["scripts/run-coverage-gate.mjs"]
+  },
+  { "adr": "ADR-006", "id": "feature-style-location", "answers": { "policy": "ui-modules" } },
+  { "adr": "ADR-007", "id": "readme-screenshot", "answers": { "policy": "omit-tooling" } },
+  { "adr": "ADR-008", "id": "readme-screenshot", "replaces": "ADR-007", "answers": { "policy": "manual-asset" } },
+  { "adr": "ADR-010", "id": "package-manager", "answers": { "policy": "pinned-pnpm" } },
+  { "adr": "ADR-011", "id": "node-runtime-baseline", "answers": { "policy": "package-engine" }, "sources": ["package.json", ".nvmrc"] },
+  { "adr": "ADR-012", "id": "local-platform", "answers": { "policy": "macos" }, "sources": ["AGENTS.md"] },
+  { "adr": "ADR-013", "id": "package-manager", "replaces": "ADR-010", "answers": { "policy": "pinned-npm" } },
+  {
+    "adr": "ADR-015",
+    "id": "package-manager",
+    "replaces": "ADR-013",
+    "answers": { "policy": "npm-major" },
+    "sources": ["package.json", ".github/workflows/ci.yml"]
+  },
+  { "adr": "ADR-016", "id": "readme-screenshot", "replaces": "ADR-008", "answers": { "policy": "local-script" } },
+  { "adr": "ADR-018", "id": "capability-kits", "answers": { "policy": "copyable-kit" }, "sources": ["specs/capability-kits/spec.md"] },
+  { "adr": "ADR-019", "id": "local-ci-readiness-scope", "answers": { "policy": "every-change" } },
+  { "adr": "ADR-020", "id": "readme-screenshot", "replaces": "ADR-016", "answers": { "policy": "manual-refresh" } },
+  { "adr": "ADR-021", "id": "decision-lifecycle", "answers": { "policy": "accepted-stage" }, "sources": ["docs/adrs/README.md"] },
+  { "adr": "ADR-023", "id": "ci-action-pins", "answers": { "policy": "commit-sha" }, "sources": [".github/workflows/ci.yml"] },
+  {
+    "adr": "ADR-024",
+    "id": "worker-inline-script-policy",
+    "answers": { "policy": "external-modules" },
+    "sources": ["scripts/assert-no-worker-client-scripts.mjs"]
+  },
+  {
+    "adr": "ADR-025",
+    "id": "local-ci-readiness-scope",
+    "replaces": "ADR-019",
+    "answers": { "policy": "docs-exception" },
+    "sources": ["AGENTS.md"]
+  },
+  { "adr": "ADR-027", "id": "container-dependency-install", "answers": { "policy": "repository-lock" } },
+  { "adr": "ADR-029", "id": "mutation-worker-concurrency", "answers": { "policy": "half-host" }, "sources": ["stryker.config.mjs"] },
+  {
+    "adr": "ADR-030",
+    "id": "local-container-mutation-job",
+    "answers": { "policy": "github-only" },
+    "sources": [".github/workflows/ci.yml"]
+  },
+  { "adr": "ADR-031", "id": "container-dependency-install", "replaces": "ADR-027", "answers": { "policy": "runner-serialization" } },
+  {
+    "adr": "ADR-032",
+    "id": "template-update-packs",
+    "answers": { "policy": "reviewable-pack" },
+    "sources": ["specs/template-updates/spec.md"]
+  },
+  { "adr": "ADR-034", "id": "typescript-checking", "answers": { "policy": "compiler-alias" }, "sources": ["package.json"] },
+  { "adr": "ADR-059", "id": "member-reference-pdf-access", "answers": { "policy": "explicit-share" } },
+  {
+    "adr": "ADR-070",
+    "id": "readme-screenshot",
+    "replaces": "ADR-020",
+    "answers": { "policy": "text-only" },
+    "sources": ["specs/readme-docs/spec.md"]
+  },
+  { "adr": "ADR-072", "id": "local-ci-command", "answers": { "policy": "agent-ci-wrapper" } },
+  {
+    "adr": "ADR-092",
+    "id": "container-dependency-install",
+    "replaces": "ADR-031",
+    "answers": { "policy": "prewarm-isolated" },
+    "sources": ["scripts/run-local-ci.mjs"]
+  },
+  { "adr": "ADR-093", "id": "prettier-owned-files", "answers": { "policy": "format-owned-entrypoints" }, "sources": [".prettierignore"] },
+  { "adr": "ADR-094", "id": "prettier-cache", "answers": { "policy": "content-cache" }, "sources": ["package.json"] },
+  { "adr": "ADR-098", "id": "incremental-static-mutants", "answers": { "policy": "ignore-static" }, "sources": ["package.json"] },
+  {
+    "adr": "ADR-148",
+    "id": "local-ci-command",
+    "replaces": "ADR-072",
+    "answers": { "policy": "native-quality-gate" },
+    "sources": ["package.json", "scripts/run-quality-gate.test.mjs"]
+  },
+  {
+    "adr": "ADR-155",
+    "id": "member-reference-pdf-access",
+    "replaces": "ADR-059",
+    "answers": { "policy": "linked-reference" },
+    "sources": ["src/worker.e2e.ts"]
+  },
+  { "adr": "ADR-155", "id": "project-pdf-library-owner", "answers": { "policy": "project-owner-library" } },
+  {
+    "adr": "ADR-160",
+    "id": "project-rail-width",
+    "answers": { "policy": "local-bounded-width" },
+    "sources": [
+      "src/client/workspace/workspace-layout-sizing.test.ts",
+      "src/client/workspace/workspace-layout-control.ts",
+      "src/ui/workspace.css"
+    ]
+  },
+  {
+    "adr": "ADR-166",
+    "id": "browser-binder-mutation-scope",
+    "answers": { "policy": "extract-pure-contracts" },
+    "sources": ["src/client/review/review-study.test.ts", "stryker.config.mjs"]
+  },
+  { "adr": "ADR-172", "id": "lit-component-ownership", "answers": { "policy": "bounded-local-workflow" }, "sources": ["ARCHITECTURE.md"] },
+  {
+    "adr": "ADR-179",
+    "id": "reference-library-contract-imports",
+    "answers": { "policy": "capability-modules" },
+    "sources": ["src/domain/reference-library.ts"]
+  },
+  {
+    "adr": "ADR-182",
+    "id": "production-manuscript-editor",
+    "answers": { "policy": "native-textarea" },
+    "sources": ["scripts/run-codemirror-parity-spike.mjs", "specs/editor-syntax-highlighting/spec.md"]
+  },
+  {
+    "adr": "ADR-186",
+    "id": "private-package-promotion",
+    "answers": { "policy": "evidence-gated-candidate" },
+    "sources": ["ARCHITECTURE.md"]
+  },
+  {
+    "adr": "ADR-198",
+    "id": "source-capability-layout",
+    "answers": { "policy": "shallow-capability-directories" },
+    "sources": ["ARCHITECTURE.md"]
+  },
+  {
+    "adr": "ADR-199",
+    "id": "tablet-workspace-surfaces",
+    "answers": { "policy": "editor-and-context" },
+    "sources": ["src/worker.e2e.ts", "src/ui/workspace.css"]
+  },
+  {
+    "adr": "ADR-202",
+    "id": "feature-style-location",
+    "replaces": "ADR-006",
+    "answers": { "policy": "feature-owner" },
+    "sources": ["src/tailwind-input.css"]
+  },
+  {
+    "adr": "ADR-212",
+    "id": "cloudflare-platform-guidance",
+    "answers": { "policy": "connected-mcp-and-focused-skills" },
+    "sources": ["AGENTS.md"]
+  },
+  {
+    "adr": "ADR-213",
+    "id": "protected-main-checks",
+    "answers": { "policy": "current-pr-and-three-required-jobs" },
+    "sources": ["specs/quality-gate/spec.md"]
+  },
+  {
+    "adr": "ADR-217",
+    "id": "focused-engineering-skills",
+    "answers": { "policy": "separate-focused-skills" },
+    "sources": ["specs/agent-skills/spec.md"]
+  },
+  {
+    "adr": "ADR-218",
+    "id": "wayfinding-record",
+    "answers": { "policy": "explicit-local-map" },
+    "sources": [".codex/skills/wayfinder/SKILL.md"]
+  },
+  {
+    "adr": "ADR-219",
+    "id": "specification-and-tdd-skills",
+    "answers": { "policy": "settled-spec-and-observable-behavior" },
+    "sources": [".codex/skills/to-spec/SKILL.md", ".codex/skills/tdd/SKILL.md"]
+  },
+  { "adr": "ADR-224", "id": "browser-run-installer-override", "answers": { "policy": "bridge-retired" }, "sources": ["package.json"] },
+  {
+    "adr": "ADR-231",
+    "id": "agent-skill-baseline",
+    "answers": { "policy": "compact-retrieval-first" },
+    "sources": ["specs/agent-skills/spec.md"]
+  },
+  {
+    "adr": "ADR-232",
+    "id": "local-ci-container-interface",
+    "answers": { "policy": "canonical-local-ci" },
+    "sources": ["package.json", ".env.local-ci.example"]
+  },
+  {
+    "adr": "ADR-239",
+    "id": "project-pdf-library-owner",
+    "replaces": "ADR-155",
+    "answers": { "policy": "explicit-member-source" },
+    "sources": ["src/durable-objects/document-room.workers.test.ts", "src/worker.e2e.ts"]
+  }
+]

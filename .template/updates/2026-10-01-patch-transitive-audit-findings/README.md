@@ -40,7 +40,7 @@ separate compatibility review. Do not move a runtime Agents import to developmen
 dependencies to hide it from the audit, force npm's incompatible Agents 0.8.3
 downgrade, or suppress the finding. Development-only picomatch still has no
 published patch as of November 18, 2026. See
-[ADR-253](../../../docs/adrs/implemented/ADR-253-use-the-mcp-sdk-handler-directly.md).
+[ADR-253](../../../docs/adrs/implemented/ADR-253-use-the-mcp-sdk-handler-directly.yaml).
 
 The historical `patch.diff` and November 12 instructions below are not the
 November 18 remedy. Apply this supplement manually to matching existing
@@ -84,7 +84,7 @@ Apply only to matching existing dependency graphs; this supplement adds no
 application dependency or runtime capability. Use the target's pinned
 toolchain to regenerate its lockfile without force flags. Preserve the target's
 authentication and owner boundaries. See
-[ADR-247](../../../docs/adrs/implemented/ADR-247-retire-mcp-peer-overrides.md).
+[ADR-247](../../../docs/adrs/implemented/ADR-247-retire-mcp-peer-overrides.yaml).
 
 The existing `patch.diff` remains the historical October patch. Apply the
 November instructions above directly; if this update ID is already recorded,

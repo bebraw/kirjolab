@@ -1,0 +1,32 @@
+adrSchema: 1
+id: ADR-257
+title: Store each architecture decision in one canonical YAML record
+status: implemented
+amends:
+  - ADR-001
+  - ADR-208
+date: 2026-11-30
+rules:
+  - id: decision-registry
+    replaces: ADR-001
+    answers:
+      policy: canonical-yaml
+    evidence:
+      - scripts/check-adr-registry.test.mjs
+      - docs/adrs/replay.test.mjs
+  - id: adr-registry-validation
+    replaces: ADR-208
+    answers:
+      policy: validate-yaml-registry
+    evidence:
+      - scripts/check-adr-registry.test.mjs
+context: |-
+  The citation-key pilot copied three decisions so contributors could trace changes to a PDF's generated key. Extending the replay to the whole decision log put the same prose and lifecycle information in two places. An amendment then required updating both copies.
+decision: |-
+  Store each decision once as a standalone YAML file in the existing lifecycle directories under `docs/adrs/`. Keep the original ADR IDs, historical status labels, decision prose and relationships. Contributors edit the canonical record when a decision changes. The native registry check and rule replay read those files directly.
+
+  Keep the human-written decision summaries in the registry index. Generate its rule sections from the vocabulary and the revisions attached to decisions. Rules supported by other repository sources use the same vocabulary and name their owning ADRs in `source-revisions.json`.
+consequences: |-
+  A contributor can follow a link from a spec, the index or a rule query to the same decision. Historical Git revisions retain the original Markdown documents and pilot experiment. Links to the current decision log use YAML filenames.
+alternatives: |-
+  Keeping Markdown as the authoring format and regenerating a second log would require a conversion step for each edit. The pilot records already contain the original prose and the metadata the replay needs.

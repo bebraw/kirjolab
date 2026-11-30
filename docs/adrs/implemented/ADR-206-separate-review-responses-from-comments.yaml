@@ -1,0 +1,26 @@
+adrSchema: 1
+id: ADR-206
+title: Separate Review Responses From Comments
+status: implemented
+date: 2026-07-16
+rules:
+  - id: reviewer-response-storage
+    answers:
+      policy: markdown-response-matrix
+    evidence:
+      - src/domain/manuscript/reviewer-response.test.ts
+context: |-
+  Collaborator comments follow live manuscript ranges and resolve through project
+  discussion. External reviewer feedback instead arrives as a submission artifact
+  and requires a formal response even when no exact passage changes.
+decision: |-
+  Keep external review work in a conventional `reviewer-response.md` project file.
+  Do not translate it into collaborative comment resources. Generate response
+  letters as disposable exports from the Markdown matrix.
+consequences: |-
+  - Review work remains portable and can outlive a particular submission system.
+  - Reviewer-item status is explicit author state rather than inferred from edits.
+  - The response matrix and collaborator comments have intentionally separate lifecycles.
+alternatives: |-
+  - Reusing manuscript comments was rejected because their range and resolution semantics do not fit external reviews.
+  - Dedicated submission tables were rejected because they would make the response record service-dependent.

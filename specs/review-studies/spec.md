@@ -13,7 +13,7 @@ Review studies connect those capabilities without making Markdown, a personal
 library, or a flat interchange file authoritative for collaborative review
 state.
 
-[ADR-151](../../docs/adrs/implemented/ADR-151-model-reviews-as-independent-resources.md)
+[ADR-151](../../docs/adrs/implemented/ADR-151-model-reviews-as-independent-resources.yaml)
 defines reviews as independent collaborative resources whose evidence can be
 published deliberately into several writing projects.
 

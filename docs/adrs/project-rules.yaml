@@ -1,0 +1,1411 @@
+active-file-preview:
+  questions:
+    policy:
+      question: What does Preview render for a supporting Markdown file?
+      options:
+        isolated-supporting-file: Render the active supporting file without expanding includes. For the project's entry file, render the composed manuscript with its source map.
+active-read-only-share-links:
+  questions:
+    policy:
+      question: How many read-only bearer links can one project keep active?
+      options:
+        single-revocable-link: Keep at most one active read-only link per project. Replacing the link invalidates its predecessor, and revocation disables the current link.
+adr-registry-validation:
+  questions:
+    policy:
+      question: What errors must the ADR registry check catch before an architectural decision lands?
+      options:
+        validate-index-and-records: Check unique IDs, record filenames, headings, lifecycle status, dates, maintained index entries and local ADR links. Run the check with the fast gate and when ADR-related files change.
+        validate-yaml-registry: Match the YAML ID to its filename. Validate lifecycle metadata, dates, index entries, related decisions and local ADR links. The fast and affected checks reject duplicate IDs and Markdown records.
+agent-skill-baseline:
+  questions:
+    policy:
+      question: What should a repository-local skill retain for capable agents?
+      options:
+        compact-retrieval-first: Keep Kirjolab-specific invariants, routing, exact commands, authorization and verification requirements. Point to current sources for version-sensitive guidance and remove unused skills and duplicate static reference material.
+aggregate-mutation-floor:
+  questions:
+    policy:
+      question: What aggregate mutation score must an explicit full audit meet?
+      options:
+        floor-sixty-eight: Set the blocking floor to 68%, with reporting bands at 80% and 90%. Record a measured full run and an ADR for a rebase.
+        floor-sixty-three: Under Stryker 10, the temporary blocking floor is 63%, with reporting bands at 80% and 90%. The measured full audit scored 63.15%. A further reduction requires another measured result and ADR.
+analysis-persistence-owner:
+  questions:
+    policy:
+      question: Which object owns the artifact-analysis RPC and which component persists transitions?
+      options:
+        durable-object-facade: ReferenceLibrary retains its RPC and migration boundary. Its adjacent SQL-only ArtifactAnalysisService validates results and maps the persisted lifecycle rows.
+anonymous-pdf-review:
+  questions:
+    policy:
+      question: What can a recipient learn from an anonymous PDF review export?
+      options:
+        sanitized-fresh-copy: Rewrite annotation authors to Reviewer, remove identifying metadata and private editor fields, prune unreachable objects and validate the freshly written PDF before download. Visible words, including identifying text, remain for the researcher to review.
+artifact-analysis-publication:
+  questions:
+    policy:
+      question: What prevents concurrent analysis starts or a failed Queue send from losing an uploaded PDF's job?
+      options:
+        durable-publication-outbox: Reserve a fingerprint-qualified generation and its outbox row in the owner Library transaction. Send immediately, clear only confirmed rows, and have the alarm retry outstanding deliveries.
+backup-contract-modules:
+  questions:
+    policy:
+      question: Where do consumers obtain canonical owner backup digests, keys, and validation contracts?
+      options:
+        backup-facade: Use the backups facade. Projection owns deterministic serialization, digests, and binary keys. Bounded version-aware validation and schema types have separate modules.
+batch-pdf-intake:
+  questions:
+    policy:
+      question: How does Library process a batch in which one PDF upload fails?
+      options:
+        retry-failed-files: Upload at most 20 PDFs sequentially in selection order. Keep successful uploads and allow an explicit retry of the failed files still in page memory.
+bearer-url-recovery:
+  questions:
+    policy:
+      question: Can the owner retrieve an existing project share URL after it was issued?
+      options:
+        owner-reconstruction: Return a reconstructed URL from a no-store owner status response. Legacy hash-only links remain usable and need one replacement before their URL can be retrieved.
+        one-time-secret: Return the new URL once and retain only a SHA-256 validation hash.
+bibliographic-authority:
+  questions:
+    policy:
+      question: Which representation owns working bibliographic metadata?
+      options:
+        authored-bibtex: Keep authored BibTeX canonical and materialize entries as stable UUID-addressed publication resources in the document room.
+        reference-library: The user-scoped library owns reference identity and field provenance. Projects keep local citation aliases and snapshots, and derive BibTeX for interchange.
+bibliography-files-rail:
+  questions:
+    policy:
+      question: Can an author inspect the derived project BibTeX document in the Files rail?
+      options:
+        derived-file: Display the generated BibTeX projection in a collapsed, read-only section below the project files.
+        interoperability-only: Keep raw BibTeX out of ordinary authoring navigation. Make the cited bibliography available through explicit interoperability exports.
+bibliography-placement:
+  questions:
+    policy:
+      question: How can an author place a citation-scoped bibliography in the manuscript?
+      options:
+        authored-marker: Insert ::bibliography[] at the desired location and use an ordinary Markdown heading if needed. LaTeX retains its end-of-document fallback for manuscripts with citations and no marker.
+browser-binder-mutation-scope:
+  questions:
+    policy:
+      question: When may a DOM binder be excluded from mutation testing?
+      options:
+        extract-pure-contracts: First extract pure validation, identity, request, and mapping contracts into Node-testable modules and keep them in mutation scope. Use browser tests for the remaining DOM binder.
+browser-run-installer-override:
+  questions:
+    policy:
+      question: Does Cloudflare Puppeteer still need a browser-installer override?
+      options:
+        bridge-retired: No. Cloudflare Puppeteer 2.0.0 removed its browser-installer dependency, so the November 2026 amendment retired the temporary override. Kirjolab still connects to the managed browser through the runtime entry.
+browser-state-machines:
+  questions:
+    policy:
+      question: Which browser workflow state belongs in XState actors?
+      options:
+        bounded-interactions: Use separate actors for bounded workflows with asynchronous or mutually exclusive transitions. Keep DOM nodes, stored resources, network operations, and Yjs data in their existing owners.
+browser-test-command:
+  questions:
+    policy:
+      question: Which package command runs the browser tests used by the full gate and CI?
+      options:
+        single-e2e: Use npm run e2e as the single browser-test command used by the full gate and CI.
+build-week-media:
+  questions:
+    policy:
+      question: How may Build Week screenshots and upload media be captured?
+      options:
+        manual-local-capture: Run the manual local media command against an isolated loopback browser context and temporary synthetic data. Stage and validate the complete output before replacing the ignored upload directory.
+canonical-manuscript:
+  questions:
+    policy:
+      question: Which representation is authoritative when source, preview, and derived indexes differ?
+      options:
+        markdown-source: Keep authored Markdown as the canonical manuscript. Rebuild parsed trees, previews, and indexes from source.
+canonical-writing-workflows:
+  questions:
+    policy:
+      question: Where does author-managed writing workflow data live?
+      options:
+        conventional-markdown-files: Use uniquely named Markdown project files as the canonical records. Guide views may create, open or derive bounded summaries from them.
+capability-kits:
+  questions:
+    policy:
+      question: How does a downstream project adopt one template capability for the first time?
+      options:
+        copyable-kit: Use the matching .capabilities/ kit with a manifest, copyable files, package-manager recipes, and validation instructions.
+chapter-companion-notes:
+  questions:
+    policy:
+      question: How does Context find notes for a manuscript chapter?
+      options:
+        same-folder-notes-suffix: For an eligible chapter.md, look for chapter.notes.md in the same folder and resolve it to a stable project-file ID. A notes file does not derive another companion. Moving or renaming either file can break the pairing.
+ci-action-pins:
+  questions:
+    policy:
+      question: What reference should a GitHub Actions uses entry in the CI workflow execute?
+      options:
+        commit-sha: Pin each action to its full upstream commit SHA. A trailing comment can identify the human-readable tag.
+citation-assertion-provenance:
+  questions:
+    policy:
+      question: How does the library represent contradictory or uncertain source-to-source citation findings?
+      options:
+        provenance-assertions: Store directed assertions with source, extraction method, time, and review state. Preserve conflicts side by side and distinguish confirmed, extracted, and inferred claims.
+citation-batch-acceptance:
+  questions:
+    policy:
+      question: What happens if one DOI in a citation-expansion batch fails review?
+      options:
+        all-or-nothing: Validate up to 25 unique DOIs against the refetched seed response and fetch all complete metadata before writing. Save all references and directional assertions in one Library transaction, or keep the whole batch unchanged.
+citation-candidate-acceptance:
+  questions:
+    policy:
+      question: What must be checked before an unmatched cited work and its citation assertion enter the Library?
+      options:
+        verify-and-commit: Recheck the seed's provider response fingerprint and the candidate's membership, retrieve its metadata, then create or reuse the work and citation assertion in one Library transaction.
+citation-network-renderer:
+  questions:
+    policy:
+      question: What renders the citation network and how do users reach its actions?
+      options:
+        bounded-svg: Keep the bounded SVG presentation and DOM-owned resource actions and provenance list. Reevaluate Cytoscape when a second interaction or scale trigger is committed.
+        cytoscape-with-dom-actions: Use Cytoscape for citation layout, pan, zoom and visual selection. The accessible provenance list retains every action even if the graph fails. The project map keeps its native DOM layout.
+citation-page-navigation:
+  questions:
+    policy:
+      question: When a citation has a numeric page locator and only project PDFs are available, where does activation take the reader?
+      options:
+        unique-pdf-or-publication: Open the first cited page when exactly one project PDF is linked. Otherwise open publication context so the researcher can choose an artifact.
+citation-research-queue:
+  questions:
+    policy:
+      question: What happens when a researcher queues the same citation-trail reference again?
+      options:
+        refresh-one-queue-entry: Keep one item per reference in the owner's queue of up to 128. Queueing it again updates its seed, direction and timestamp without expanding providers or changing reading state.
+claim-evidence-relations:
+  questions:
+    policy:
+      question: How does a project describe the role of a source annotation in a claim?
+      options:
+        typed-evidence-links: Link annotations to the claim with supports, contradicts, or extends. Record manuscript usage separately from those evidence relationships.
+claim-stress-test:
+  questions:
+    policy:
+      question: What must happen before a claim stress test produces an editable manuscript candidate?
+      options:
+        three-researcher-answers: Ask about reasoning, scope and strength, and exceptions against the selected passage and evidence. After the researcher answers all three, offer two to four replacements. Choosing one creates an ordinary reviewed passage-revision candidate.
+cloudflare-platform-guidance:
+  questions:
+    policy:
+      question: Where should maintainers find current Cloudflare platform guidance?
+      options:
+        connected-mcp-and-focused-skills: Use the connected Cloudflare MCP for current documentation, API discovery and account operations. Retain focused Worker, Wrangler and Durable Objects skills and add a product-specific skill when Kirjolab adopts that capability.
+codex-companion-backend:
+  questions:
+    policy:
+      question: Where may the Codex SDK run generations for Kirjolab?
+      options:
+        local-companion-process: Select the Codex backend at companion startup. Use one allowlisted model and a separately authenticated file-backed Codex home. Browser calls stay on the existing local completion API, outside the hosted Worker.
+collaboration-acknowledgements:
+  questions:
+    policy:
+      question: When may the browser discard a locally queued Yjs update?
+      options:
+        durable-ack: Retain updates in order until the server acknowledges durable application or recognizes a replay. Resend unacknowledged updates after reconnecting and synchronizing.
+collaboration-storage-authority:
+  questions:
+    policy:
+      question: Where are collaborative updates and their durable manuscript materialization coordinated?
+      options:
+        sqlite-document-room: A SQLite-backed DocumentRoom owns the collaboration unit and persists accepted Yjs state together with readable source.
+collaboration-upgrade-origin:
+  questions:
+    policy:
+      question: What origin does the Worker accept for a browser collaboration WebSocket upgrade?
+      options:
+        exact-origin: Require an Origin exactly matching the request URL's origin before the upgrade reaches document state.
+collaborative-source-state:
+  questions:
+    policy:
+      question: How is collaborative text kept portable and recoverable?
+      options:
+        materialize-markdown: Synchronize text in a conflict-resolving sequence and materialize clean Markdown with a recoverable version boundary. Keep presence and selections separate.
+container-dependency-install:
+  questions:
+    policy:
+      question: How do parallel local workflow jobs avoid racing on dependency installation?
+      options:
+        repository-lock: Use a repository wrapper with a tool-cache lock and a ready marker keyed by the lockfile.
+        runner-serialization: Delegate warm-cache serialization to the local runner. GitHub Actions uses plain npm ci without a repository install-lock wrapper.
+        prewarm-isolated: Prewarm through the fast workflow install step and give concurrent jobs isolated writable dependency views.
+corpus-artifact-selection:
+  questions:
+    policy:
+      question: How much Library state may the Corpus adapter request to list or open PDFs?
+      options:
+        bounded-purpose-specific-queries: Query a PDF-only catalog page of at most 100 items and 16 MiB with a storage-side cursor, or fetch one artifact and its optional live reference. Limit projected fields and omit storage locators from catalog items.
+corpus-data-plane:
+  questions:
+    policy:
+      question: How can a Corpus MCP client obtain the original PDF?
+      options:
+        protected-http-representation: Keep original bytes in the authenticated HTTP data plane and return a protected representation URL through stateless MCP. Tools expose bounded metadata and extraction results without internal storage or owner keys.
+corpus-mcp-handler:
+  questions:
+    policy:
+      question: Which package supplies the stateless HTTP handler for Research Corpus MCP?
+      options:
+        agents-wrapper: Use the Agents stateless MCP wrapper with the direct MCP server and the verified Access user boundary.
+        sdk-direct-handler: Use createMcpHandler from @modelcontextprotocol/server with a fresh server for each request. Validate Host before dispatch, retain authenticated owner selection and reject session GET and DELETE.
+corpus-mcp-schemas:
+  questions:
+    policy:
+      question: Which schema defines runtime validation and advertised JSON Schema for Corpus MCP tools?
+      options:
+        valibot-standard-schema: Define strict tool inputs in Valibot and register them through toStandardJsonSchema. Validate resource variables before the service call, preserving noncoercing tool input, bounded pages and sanitized errors.
+cross-project-preferences:
+  questions:
+    policy:
+      question: Where are appearance, Vim, and model preferences edited and persisted?
+      options:
+        browser-local-panel: Edit cross-project preferences in a shared keyboard-operable panel. Persist them in browser storage outside collaborative project data.
+crossref-metadata-review:
+  questions:
+    policy:
+      question: What protects a Library reference when the researcher accepts a Crossref metadata preview?
+      options:
+        refetch-fingerprint: Refetch metadata for the normalized DOI, verify the reviewed fingerprint and DOI ownership, and apply only the selected fields with Crossref provenance.
+decision-documentation-threshold:
+  questions:
+    policy:
+      question: Which changes require an ADR in the same change set?
+      options:
+        lasting-choice: Record a lasting architectural constraint, a choice between credible alternatives, or a decision that supersedes an earlier one.
+decision-lifecycle:
+  questions:
+    policy:
+      question: Where does an approved decision belong while its implementation is incomplete?
+      options:
+        accepted-stage: Keep the ADR in docs/adrs/accepted/ until the repository implements it, then move it to implemented/.
+decision-registry:
+  questions:
+    policy:
+      question: How are significant architectural decisions identified and located?
+      options:
+        numbered-index: Keep sequential ADR identifiers and a directory-local index under docs/adrs/.
+        canonical-yaml: Keep one numbered YAML record per decision under docs/adrs/. Its lifecycle directory determines where to find it. The index lists the record and the replay traces each policy through its revisions.
+default-gate-mutation:
+  questions:
+    policy:
+      question: Which mutation run does the default local quality gate require?
+      options:
+        full: Run full Stryker after fast and browser verification.
+        incremental: Run incremental Stryker in the default gate. Keep the full mutation command available separately.
+        explicit: The default gate completes after fast checks and browser tests. Invoke full or incremental mutation testing explicitly.
+demo-share-locator:
+  questions:
+    policy:
+      question: How does a public share link distinguish two owners' demo projects?
+      options:
+        catalog-locator: Allocate a random public locator per owner-scoped demo and resolve its stored target after token validation. Ordinary projects retain their existing locators.
+dependency-cost-report:
+  questions:
+    policy:
+      question: How can a maintainer compare shipped dependency and browser asset costs?
+      options:
+        read-only-report: Run npm run diagnostics:dependencies over the lockfile and existing built assets for unique production package versions and deterministic level-9 gzip sizes. Use --json for structured output.
+deployment-diagnostics:
+  questions:
+    policy:
+      question: How can someone identify the running Worker deployment separately from the browser shell?
+      options:
+        health-version-and-shell-fingerprint: Read deployment metadata from the uncached health response and display it alongside the shell fingerprint. When deployment metadata is unavailable, retain the shell fingerprint and report the local state.
+discovered-work-identity:
+  questions:
+    policy:
+      question: How are scholarly results recognized as the same work when a provider omits its DOI?
+      options:
+        shared-identifiers: Merge results transitively on normalized DOI, OpenAlex, Semantic Scholar, arXiv, or PubMed identifiers. Preserve contributors and prefer the DOI as the import identity when available.
+doi-pdf-intake:
+  questions:
+    policy:
+      question: What happens between previewing a DOI match for a project PDF and accepting it?
+      options:
+        review-and-refetch: Refetch and verify the reviewed Crossref fingerprint before atomically creating or reusing the publication and linking the PDF.
+draft-claim-evidence:
+  questions:
+    policy:
+      question: What evidence is required to turn a model-drafted proposition into a project claim?
+      options:
+        reviewed-annotations: Draft from one to twelve selected annotation snapshots and a researcher-chosen relation. Accept only after revalidating the snapshots, then create the claim and evidence links in one revision.
+draw-mode-touch:
+  questions:
+    policy:
+      question: What happens when the researcher uses a finger instead of a pen or mouse in the private PDF Draw tool?
+      options:
+        touch-navigates: Reserve touch for page pan and pinch zoom. Use pen and mouse pointers to create freehand ink.
+durable-object-runtime-tests:
+  questions:
+    policy:
+      question: Where do tests exercise the Durable Objects' SQLite and restart behavior?
+      options:
+        workers-pool: Run dedicated Workers suites in local workerd through configured bindings. Use separate resource identities for cases within a shared test file.
+e2e-artifact-analysis:
+  questions:
+    policy:
+      question: Should the isolated end-to-end server run managed-browser artifact analysis jobs?
+      options:
+        disable-only-in-e2e: The E2E launcher selects disabled mode, so the queue acknowledges jobs without opening Browser Rendering. Production and ordinary development retain the enabled default.
+editor-bibtex-import:
+  questions:
+    policy:
+      question: What happens to project linkage when a researcher imports BibTeX from the editor?
+      options:
+        library-first: Import into the Library and link selected sources to the project separately.
+        project-by-default: Default to This project, importing into the Library and linking each imported source to the active project. Offer Library only for private intake. Importing adds no manuscript citation.
+editor-indentation:
+  questions:
+    policy:
+      question: What handles Tab and Shift+Tab in the collaborative textarea?
+      options:
+        browser-local-indent-controller: A local controller inserts or indents with spaces or tabs, outdents selected lines and emits the ordinary input event. Default to two spaces and allow sizes one through eight. Source completion and Vim command modes keep their own Tab handling.
+editor-toolbar-overflow:
+  questions:
+    policy:
+      question: How does the editor toolbar fit narrow widths while retaining infrequent controls?
+      options:
+        single-row-menu: Keep the toolbar on one row and put lower-frequency file, history, revision, and Vim controls in a labelled More menu.
+existing-project-starting-point:
+  questions:
+    policy:
+      question: What does creating a project from an existing project copy?
+      options:
+        transient-template-seed: Recheck source access, project its current state through the sanitized template seed, and create an independent project. Do not persist a personal template or live association.
+expected-rpc-failures:
+  questions:
+    policy:
+      question: How should a Durable Object report an expected conflict to its Worker caller?
+      options:
+        typed-result: Return a structured-clone-safe discriminated result and map its code at the caller. Propagate unexpected infrastructure or programming failures as exceptions.
+external-contract-validation:
+  questions:
+    policy:
+      question: When should a data boundary use a Valibot schema?
+      options:
+        shared-bounded-schema: Use a pinned Valibot schema when one bounded external or persisted contract replaces duplicated checks and structural types. Infer the validated type from the schema where practical.
+external-response-reading:
+  questions:
+    policy:
+      question: Where should a provider enforce its response byte limit?
+      options:
+        bounded-request-local-reader: Use a shared request-local reader with the caller's byte ceiling and errors. Each provider still owns status handling, decoding policy, shape validation and domain mapping.
+fallow-diagnostics:
+  questions:
+    policy:
+      question: When do Fallow diagnostics run, and how do they affect verification?
+      options:
+        advisory: Run the pinned diagnostics on demand for review and refactoring. The default quality and local CI gates exclude them.
+        change-aware-pre-push: Keep on-demand diagnostics available and run Fallow before pushing JavaScript, TypeScript, package metadata, or Fallow configuration changes. Failure of the selected Fallow check blocks the push.
+feature-spec-completion:
+  questions:
+    policy:
+      question: What documentation accompanies a change to feature behavior, workflow, contracts, or regression guardrails?
+      options:
+        same-change-spec: Create or update the relevant feature-domain spec in the same change set.
+feature-style-location:
+  questions:
+    policy:
+      question: Where should a bounded feature stylesheet live?
+      options:
+        ui-modules: Keep feature stylesheet modules under src/ui/ and assemble their cascade through the single Tailwind entry file.
+        feature-owner: Keep bounded feature styles beside their owner in src/client/. Shared foundations and cross-feature structure stay in src/ui/, assembled by src/tailwind-input.css.
+flowing-pdf-annotation-overlays:
+  questions:
+    policy:
+      question: Who attaches the annotation overlay when a flowing PDF page is rendered?
+      options:
+        continuous-view-overlay-factory: Kirjolab's continuous-view owner invokes the presenter's overlay factory for each rendered page. The presenter initializes and synchronizes the page's annotation layer from the artifact, saved markups and current drawing style.
+        reattach-to-rendered-pdfjs-page: Kirjolab attaches evidence overlays to pages rendered by PDFViewer. After eviction and re-rendering, restore markups, tool selection and pending drawing from the presenter.
+focused-engineering-skills:
+  questions:
+    policy:
+      question: Which skill checks changed logic, which reviews its tests and which investigates a failure?
+      options:
+        separate-focused-skills: Use correctness-review for behavioral defects, test-review for regression coverage and debug for observed failures. Keep review as the broader merge-readiness pass.
+forward-citation-discovery:
+  questions:
+    policy:
+      question: How are incoming citations discovered and verified before adding a citing work?
+      options:
+        reviewed-semantic-scholar-round: Fetch a bounded Semantic Scholar citations round, retaining DOI-backed citing works. On acceptance refetch the round and verify the DOI and reviewed fingerprint before saving metadata and the citing-work-to-seed assertion.
+github-app-signing:
+  questions:
+    policy:
+      question: Which GitHub authentication operation is delegated to Octokit in Workers?
+      options:
+        jwt-signing-only: Use @octokit/auth-app to sign the App JWT, normalizing PKCS#1 keys to PKCS#8 first. Keep installation-token exchange and bounded repository requests in Kirjolab's request-scoped transport.
+github-project-binding:
+  questions:
+    policy:
+      question: What fixes the repository and content scope of a project's GitHub synchronization?
+      options:
+        bound-subtree: Bind one project to an installation, immutable repository ID, branch, and normalized subtree. Recheck the owner's GitHub access for operations and keep installation tokens request-scoped.
+github-sync-phases:
+  questions:
+    policy:
+      question: How do import and synchronization share GitHub authority checks?
+      options:
+        separate-orchestration: Separate new-workspace import from existing-workspace Pull and Publish. Share narrow remote-client and authorization contracts, and validate the bound repository identity for each operation.
+hosted-workspace-identity:
+  questions:
+    policy:
+      question: How does the Worker establish a hosted user identity before resolving workspace access?
+      options:
+        verified-access: Verify the Cloudflare Access JWT signature, issuer, audience, subject, email, and time claims. Derive the catalog key from the normalized email digest.
+imported-tikz:
+  questions:
+    policy:
+      question: What does the LaTeX importer do with a TikZ or PGFPlots environment?
+      options:
+        preserve-source: Keep bounded environments as fenced TikZ source with a diagnostic and leave them unrendered.
+        convert-prepared-boxplots: Translate the recognized prepared-boxplot subset into versioned native figures. Preserve other environments as fenced source instead of approximating their graphics.
+incremental-static-mutants:
+  questions:
+    policy:
+      question: Does the explicit local incremental mutation run test static mutants?
+      options:
+        ignore-static: Skip static mutants in the incremental run. Explicit full audits include them.
+internal-design-system:
+  questions:
+    policy:
+      question: What can a new component share through Kirjolab's internal design system?
+      options:
+        local-primitives: Reuse source-local CSS tokens and visual primitives, accessibility and state conventions, and typed trusted icons. Keep feature behavior and layout in the owning component.
+ipad-viewport-zoom:
+  questions:
+    policy:
+      question: Should the application allow browser pinch zoom on iPad?
+      options:
+        preserve-native-pinch: Keep native pinch zoom and ordinary panning. Suppress double-tap zoom and use at least 1rem text for coarse-pointer form controls.
+        fixed-app-viewport: Fix the application viewport at device width and scale one, allowing ordinary panning. The PDF reader retains its own zoom controls and gestures. Coarse-pointer textarea and highlight mirror text use the same 16px size.
+latex-archive-confirmation:
+  questions:
+    policy:
+      question: Which LaTeX archive data may the Worker trust when the researcher confirms an import?
+      options:
+        reinspect-archive: Validate paths and inspect and convert the bounded archive again with the reviewed root and bibliography selections. Only then initialize an editable Markdown project, without executing TeX.
+latex-production-parser:
+  questions:
+    policy:
+      question: Does production LaTeX import use the parser evaluated in the unified-latex spike?
+      options:
+        bounded-converter: Use the bounded production converter. Keep unified-latex development-only until a corpus-backed adapter meets committed coverage needs and removes the existing lexical processing.
+layout-diagnostic-activation:
+  questions:
+    policy:
+      question: When may layout diagnostics collect measurements in the browser?
+      options:
+        explicit-local-query: Activate only for the exact layout-debug=1 query. In that session keep bounded local viewport and interaction observations. Other sessions add no diagnostic measurements, listeners or controls.
+library-archive-contents:
+  questions:
+    policy:
+      question: What does a portable private-library archive contain?
+      options:
+        metadata-only: Bundle the manifest, CSL JSON references, and research metadata in kirjolab-library-v1. Link research state by exported reference identity and omit binary artifacts.
+library-context-host:
+  questions:
+    policy:
+      question: Where can an author open the private Library while working on a manuscript?
+      options:
+        permanent-context-tab: Activate the existing permanent, non-closable Library tab in Context and load the authorized owner library.
+library-discovery-writes:
+  questions:
+    policy:
+      question: When does a federated search result become part of the private Library?
+      options:
+        explicit-save: Searching is read-only. Normalize the available provider results and add a work only after an explicit save through the CSL JSON import boundary.
+library-duplicate-pdf:
+  questions:
+    policy:
+      question: What does uploading identical PDF bytes twice to the same Library return?
+      options:
+        reuse-reference: Return the existing reference and artifact on the second upload. Treat it as a successful, non-retryable batch item.
+library-filter-execution:
+  questions:
+    policy:
+      question: Where are private Library text filters and sorting evaluated?
+      options:
+        local-projection: Combine facets and sort the authorized snapshot locally. Search text is ephemeral, while including archived sources requires an explicit server query.
+library-navigation-restoration:
+  questions:
+    policy:
+      question: How can someone restore hidden navigation in the standalone Library and PDF reader?
+      options:
+        surface-local-controls: Place the restore action in the Library action row and the private PDF control rail. One owner synchronizes both controls and returns focus to the header toggle after restoring it.
+library-reference-reconciliation:
+  questions:
+    policy:
+      question: Which likely duplicates can a Library owner merge, and who chooses the canonical record?
+      options:
+        owner-confirmed-strong-match: Offer equal normalized DOIs or equal normalized title, year and first-author surname. Reject conflicting nonempty DOIs. The owner chooses the survivor and the Library revalidates the match, timestamps and external dependencies before moving records atomically.
+lit-component-ownership:
+  questions:
+    policy:
+      question: What belongs inside a reactive Lit component?
+      options:
+        bounded-local-workflow: A component may own rendering, events and a request whose entire lifecycle serves its local interaction. The application coordinator owns shared navigation, project refresh and cross-feature workflows.
+live-citation-provider-diagnostics:
+  questions:
+    policy:
+      question: How should maintainers check live citation-provider coverage and completeness?
+      options:
+        advisory-live-probe: Run npm run diagnostics:citation-providers against the seed list or explicit DOIs. Report availability, candidate counts, completeness, truncation and time separately by provider and direction, outside routine CI.
+live-markdown-renderer:
+  questions:
+    policy:
+      question: Which runtime renders the editable manuscript's live Markdown preview?
+      options:
+        satteri: Render in the browser with Satteri's WebAssembly Markdown engine.
+        split-satteri: Load Satteri separately from the application bundle, concurrently with workspace data, and render in the browser.
+        local-remark: Render with a browser-side unified/remark pipeline, project-owned scholarly transforms, and an explicit sanitizer.
+        scholarmark: Use the public scholarmark/browser API for parsing, sanitization, and scientific Markdown rendering. Kirjolab retains project composition, authorized images, and navigation.
+live-outline-hints:
+  questions:
+    policy:
+      question: Where does the live manuscript outline belong and when may a model inspect a paragraph?
+      options:
+        context-and-session-opt-in: Derive the outline and local cues from composed Markdown in the right Context pane. After session opt-in, submit only the active paragraph and bounded context after a pause. Keep tentative analysis in memory and discard stale responses.
+local-ci-command:
+  questions:
+    policy:
+      question: What does npm run ci:local execute for routine readiness?
+      options:
+        agent-ci-wrapper: Run the pinned Agent CI workflow through a wrapper that reports job and step progress and emits heartbeats.
+        native-quality-gate: Run the full native quality gate on the host. The container workflow remains a separate, explicit parity check.
+local-ci-container-interface:
+  questions:
+    policy:
+      question: Which command runs optional Local CI container parity and which environment names configure it?
+      options:
+        canonical-local-ci: Use npm run ci:local:container with the pinned run-local-ci package and local-ci executable. Configure overrides via .env.local-ci and LOCAL_CI_*; retain native npm run ci:local for the default baseline.
+local-ci-readiness-scope:
+  questions:
+    policy:
+      question: When is local CI required for a ready change?
+      options:
+        every-change: Run local CI for ready changes after the focused iteration checks.
+        docs-exception: Documentation-only edits may use targeted checks. Run the full baseline when source, tests, executable configuration, generated artifacts, or package metadata change.
+local-container-mutation-job:
+  questions:
+    policy:
+      question: Should the local container workflow execute the hosted quality-mutation job?
+      options:
+        github-only: Restrict the mutation workflow job to GitHub. Local container runs cover the fast and browser jobs.
+local-model-discovery:
+  questions:
+    policy:
+      question: How does the browser discover model IDs from a configured local provider?
+      options:
+        explicit-model-list: On explicit refresh, request the bounded model list derived from the configured local completions endpoint. Populate the selector with the returned IDs and let the researcher choose the model.
+local-platform:
+  questions:
+    policy:
+      question: Which host does the repository support for local development and local CI?
+      options:
+        macos: Use macOS as the local development and verification baseline.
+local-state-cleanup:
+  questions:
+    policy:
+      question: What may npm run maintenance:clean delete?
+      options:
+        disposable-allowlist: Clean only named disposable paths beneath the repository root. Reject symlink roots and preserve Wrangler local state, generated builds and unknown ignored files.
+manuscript-anchor-resolution:
+  questions:
+    policy:
+      question: How does an evidence link survive manuscript edits, and what happens if its positions can no longer resolve?
+      options:
+        relative-selector: Store Yjs-relative endpoints with the exact passage and context. Mark unresolvable endpoints stale rather than attaching the link to another occurrence of the words.
+manuscript-comment-navigation:
+  questions:
+    policy:
+      question: Where does a contributor find project comments and the open-comment count?
+      options:
+        comments-rail: Use the Comments mode in the left rail and show the open-comment count on its tab. Switching rail modes is local navigation.
+markdown-comment-content:
+  questions:
+    policy:
+      question: Does text inside a manuscript block comment participate in composition or publication?
+      options:
+        preserve-source-omit-output: Retain comment text in canonical source and history while excluding it from include expansion, citation discovery, word counts, preview, and publication output.
+mcp-peer-overrides:
+  questions:
+    policy:
+      question: How should the shipped MCP dependency graph obtain patched client and core implementations?
+      options:
+        temporary-targeted-overrides: Temporarily override the existing client, core and SDK pins while holding Agents and the direct server stable. Remove the bridge when upstream peers accept patched releases.
+        peer-compatible-upstream: Remove the three client, core and SDK overrides. Resolve patched, peer-compatible upstream releases without forced installs, suppressed advisories or a lower audit threshold.
+member-reference-pdf-access:
+  questions:
+    policy:
+      question: When may an authenticated project member read a PDF attached to the project owner's linked Library reference?
+      options:
+        explicit-share: Require the owner to share the artifact into the project explicitly. Citing a source alone exposes its bibliographic snapshot.
+        linked-reference: Require current project membership, the project's link to the reference UUID, and the current artifact attachment. Manuscript bearer links grant no access to these PDFs.
+metadata-preview-cache:
+  questions:
+    policy:
+      question: When can an owner reuse a cached provider metadata preview?
+      options:
+        owner-memory-preview-only: Cache up to sixteen previews for five minutes in owner-scoped memory, keyed by the source, metadata, and enabled providers. Invalidate after edits or acceptance, and refetch providers on acceptance.
+metadata-suggestion-placement:
+  questions:
+    policy:
+      question: Where does a researcher inspect suggested PDF and scholarly bibliographic fields?
+      options:
+        separate-review: Show provider alternatives in a review surface and locally extracted PDF suggestions in a separate editable section.
+        inline-metadata-editor: Display each suggestion beside its matching field in the metadata editor. Retain distinct actions for manual edits, reviewed PDF values, and verified provider selections.
+missing-backup-binaries:
+  questions:
+    policy:
+      question: May an owner backup complete when a binary referenced by retained project history is missing?
+      options:
+        require-all-binaries: Require every binary referenced by current state or retained revisions before advancing the successful backup digest.
+        record-legacy-image-gap: Record a missing legacy image only when current state omits it, all referencing revisions and a removal checkpoint predate July 31, 2026 UTC, and no later or undated removal exists. Missing PDFs and other required binaries still fail the backup.
+model-companion-environment:
+  questions:
+    policy:
+      question: How do production Wrangler commands avoid loading private companion settings from .env?
+      options:
+        companion-only: Set CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false on every production Wrangler subprocess. Keep model credentials in the separate companion environment.
+model-companion-forwarding:
+  questions:
+    policy:
+      question: When may the installed model companion forward to a non-loopback gateway?
+      options:
+        one-authenticated-https-gateway: A configured upstream API key permits one HTTPS completion URL and one named model. Require the exact browser origin and a separate browser bearer token. Send the upstream key only to that gateway; credential-free forwarding stays on loopback.
+model-output-review:
+  questions:
+    policy:
+      question: Which model outputs go through candidate review and explicit application?
+      options:
+        all-operations: Produce a candidate from each operation. Validate the resource versions when the researcher explicitly applies it.
+        transient-paragraph-analysis: Keep manuscript and resource changes behind review and explicit application. Observational paragraph analysis stays in browser memory and has no apply action.
+        transient-outline-summaries: Keep proposed changes behind review and explicit application. Paragraph analysis and on-demand outline summaries are observational and create no candidate.
+mutation-worker-concurrency:
+  questions:
+    policy:
+      question: How is Stryker worker concurrency sized on different hosts?
+      options:
+        half-host: Set concurrency to 50% of available logical parallelism.
+native-project-archive:
+  questions:
+    policy:
+      question: What must a native project archive contain to support a lossless round trip?
+      options:
+        revision-pinned-manifest: Capture one coherent project revision with the declared files, binary payloads, relationships and portable metadata. Record identities, paths, sizes, digests and exclusions. Fail on missing required bytes or unresolved internal relationships.
+node-runtime-baseline:
+  questions:
+    policy:
+      question: Which file sets the Node runtime version for development and CI?
+      options:
+        package-engine: Use the exact Node 24 engines.node version in package.json and mirror it in .nvmrc for nvm users.
+npm-audit-outage-policy:
+  questions:
+    policy:
+      question: When may an npm registry outage be tolerated during verification?
+      options:
+        pr-after-dependency-review: Only pull-request CI with a successful high-severity runtime Dependency Review may accept an exhausted recognized transport error after three audit attempts. Completed vulnerability reports, unknown failures and local or main-branch runs remain blocking.
+offline-manuscript-replay:
+  questions:
+    policy:
+      question: How does an editor recover pending manuscript changes when connectivity returns?
+      options:
+        acknowledged-vector-delta: Restore the identity- and workspace-scoped IndexedDB copy, then send the Yjs difference from the last acknowledged server vector after the new connection synchronizes.
+offline-shell-version:
+  questions:
+    policy:
+      question: How do clients avoid combining cached browser assets from different builds?
+      options:
+        content-fingerprints: Fingerprint the runtime asset bytes and derive the offline cache version from the application, stylesheet, and runtimes. An activated update offers a refresh after preserving local manuscript work.
+open-access-pdf-acquisition:
+  questions:
+    policy:
+      question: How does a researcher acquire an open PDF for a DOI-backed reference?
+      options:
+        review-then-refetch: Preview the location and provenance from OpenAlex or the configured Unpaywall fallback. On explicit import the server refetches the reviewed location and validates the fingerprint and bounded PDF before saving it.
+optional-deployment-capabilities:
+  questions:
+    policy:
+      question: How does the browser know whether a deployment supports GitHub integration?
+      options:
+        validated-server-boolean: The server validates all required configuration, then exposes only boolean availability through bootstrap data. Hide unavailable entry points and keep secrets and missing-field details server-side.
+outline-summary-generation:
+  questions:
+    policy:
+      question: What triggers model-generated outline summaries, and what happens when prose changes?
+      options:
+        explicit-transient-batches: Start generation explicitly from the current section, with bounded paragraph batches. Synthesize headings from their sections and children. Keep results in browser memory, mark changed sections stale and allow section refresh.
+overlapping-private-highlights:
+  questions:
+    policy:
+      question: What happens when a new private highlight overlaps an existing one on the same PDF page?
+      options:
+        merge-most-recent: Keep the most recently updated matching highlight's ID and creation time, and merge geometry, quotation, and distinct comments within the existing bounds.
+package-manager:
+  questions:
+    policy:
+      question: Which package manager and version constraint should contributors use?
+      options:
+        pinned-pnpm: Use pnpm at the exact repository pin and commit its lockfile.
+        pinned-npm: Use npm at the exact repository pin and commit package-lock.json.
+        npm-major: Use npm 11 with the >=11 <12 engine range. CI uses the npm bundled with the configured Node runtime.
+paper-import-core:
+  questions:
+    policy:
+      question: What can other applications consume from the paper-import package candidate?
+      options:
+        neutral-import-and-provenance: Expose bounded LaTeX archive inspection, neutral conversion, source provenance, preview identity, conformance fixtures and PDF page-text contracts. Product templates, storage, authorization, OCR and browser lifecycle remain in the adapters.
+paper-import-release-identity:
+  questions:
+    policy:
+      question: How can a consumer verify a released paper-import tarball?
+      options:
+        immutable-release-manifest: Use the append-only per-version manifest with exact toolchain, tarball filename, byte count and SHA-256. Pack through npm run paper-import:pack and ship a new version when bytes change.
+pdf-analysis-core:
+  questions:
+    policy:
+      question: What input can the PDF-analysis core accept from browser and server adapters?
+      options:
+        normalized-pages: Pass normalized pages, spans, bitmaps, viewports and native annotations. The core detects and deduplicates highlights and references, while adapters load PDF.js documents and manage resources.
+pdf-annotation-selectors:
+  questions:
+    policy:
+      question: What identifies an excerpt in an immutable source PDF?
+      options:
+        page-quote-geometry: Keep annotations separate from PDF bytes. Record the artifact identity, page, geometry, exact quotation, and surrounding text for recovery.
+pdf-byte-deduplication:
+  questions:
+    policy:
+      question: What can be shared when different Libraries or projects upload identical PDFs?
+      options:
+        content-addressed-bytes: Reuse one immutable private R2 object per verified SHA-256 digest. Keep filenames, permissions, annotations, provenance and lifecycle on separate scoped records. The upload response must not reveal a match in another scope.
+pdf-citation-key-refinement:
+  questions:
+    private-pdf-key:
+      question: Can a manual or explicitly reviewed metadata correction change a new PDF draft's generated key before its first project link?
+      options:
+        keep-key: Keep the key allocated at intake.
+        recompute-key: Recompute the key from the corrected metadata using the unique-key allocator. The result may equal the old key.
+    linked-pdf-key:
+      question: For a newly created PDF draft, can a manual or explicitly reviewed correction to an author or publication year change its generated key after its first project link?
+      options:
+        keep-key: Keep the key already exposed to the project.
+        recompute-key: Recompute the generated library key. The PDF remains refinable after its first project link.
+    unlinked-pdf-key:
+      question: For a newly created PDF draft that was linked and later unlinked from every project, can a subsequent manual or explicitly reviewed correction change its generated key?
+      options:
+        keep-key: Keep the existing key after unlinking.
+        recompute-key: Recompute the key on correction. The PDF remains refinable after unlinking.
+    metadata-preview:
+      question: What happens to the PDF's generated key when a researcher only previews a metadata suggestion?
+      options:
+        keep-key: Keep the existing key during preview.
+    source-identity:
+      question: Which identifier ties a project citation to the same library source across metadata corrections?
+      options:
+        library-uuid: The library UUID remains the relational identity across corrections and alias changes.
+    matching-project-alias:
+      question: When a linked PDF key changes, what happens in a project whose alias exactly matches the old generated key and whose new alias is free?
+      options:
+        rewrite-citations: On successful propagation, replace the alias and rewrite its canonical citations and derived bibliography in one project revision.
+    custom-project-alias:
+      question: When a linked PDF key changes, what happens to a project alias the researcher customized to a different value?
+      options:
+        keep-alias: Preserve the project alias and its citations. The library key may still improve.
+    colliding-project-alias:
+      question: When a linked PDF key changes, what happens if the matching generated project alias would collide with another alias on replacement?
+      options:
+        keep-alias: Preserve the existing alias and its citations in that project. Other projects can accept the replacement independently.
+pdf-context-session-ownership:
+  questions:
+    policy:
+      question: What state can the PDF context session own?
+      options:
+        browser-local-viewer-state: The session coordinates viewer loads, stale completions, overlays, scroll restoration and resize. The context presenter retains canonical tabs, authorization inputs and navigation destinations.
+pdf-display-tool-independence:
+  questions:
+    policy:
+      question: Does selecting Note or Draw change the persisted PDF display mode?
+      options:
+        explicit-view-controls-only: Keep display mode independent of annotation-tool selection. Only explicit view controls change or persist single, continuous or spread mode.
+pdf-held-ink-shapes:
+  questions:
+    policy:
+      question: When can a freehand PDF ink stroke become a geometric shape?
+      options:
+        held-pointer-recognition: After an 850 ms hold, attempt bounded shape recognition and geometric fitting. Ignore small endpoint jitter and preserve freehand ink when confidence or geometry checks fail.
+pdf-link-activation:
+  questions:
+    policy:
+      question: How does the reader open a link annotation on the active PDF page?
+      options:
+        resolve-bounded-links: Resolve internal destinations in the loaded PDF and navigate to their page and available position. Open permitted external URLs in an isolated new tab.
+pdf-metadata-extraction:
+  questions:
+    policy:
+      question: What can the browser use to suggest metadata for a private PDF?
+      options:
+        bounded-opening-pages: Read PDF document-information fields and at most the first three pages with bounded text. Leave missing metadata unresolved.
+pdf-metadata-provider-input:
+  questions:
+    policy:
+      question: What may the Library submit to a scholarly metadata provider when refining a PDF?
+      options:
+        bounded-hints: Check the artifact belongs to the target reference. Use bounded bibliographic hints for lookup and keep PDF bytes and opening-page text private.
+pdf-object-authority:
+  questions:
+    policy:
+      question: Which object definition may annotated PDF export or sharing edit?
+      options:
+        newest-authoritative-xref: Follow the final cross-reference section and its predecessors, honoring newest definitions, generations and free entries. Expand only referenced compressed members and verify the normalized page tree before applying annotations.
+pdf-page-renderer:
+  questions:
+    policy:
+      question: Who owns page layout and rendering in the project and Library PDF readers?
+      options:
+        display-layer: Use the PDF.js display layer with an application-owned canvas and text layer for the visible page.
+        viewer-component: Use the pinned PDF.js PDFViewer component for single-page, continuous, and spread layouts. It measures and renders pages, applies scale and rotation, and hosts Kirjolab evidence overlays.
+pdf-reference-acceptance:
+  questions:
+    policy:
+      question: When may extracted PDF references reuse an existing Library source automatically?
+      options:
+        exact-doi-only: The owner Library revalidates the fingerprint and candidate in its transaction. Reuse an exact normalized DOI automatically. A title, year and first-author suggestion requires the researcher's explicit selection.
+pdf-reference-quality-report:
+  questions:
+    policy:
+      question: How can parser quality be measured without using private uploaded papers?
+      options:
+        synthetic-page-corpus: Run npm run diagnostics:pdf-references over the versioned synthetic corpus for precision, recall, F1 and failure examples. Keep the report advisory and offline.
+pdf-zoom-rendering:
+  questions:
+    policy:
+      question: Who commits a PDF page's dimensions, canvas, and text when the reader changes zoom?
+      options:
+        kirjolab-buffers: Transform the last committed page during the gesture and swap Kirjolab-managed buffers after the replacement canvas and text have rendered.
+        pdfjs-viewer: Send scale and fit commands to the PDF.js viewer component. It measures pages and schedules visible canvas and text rendering, while Kirjolab attaches its evidence overlays.
+phrasing-pattern-sources:
+  questions:
+    policy:
+      question: What material can enter the academic phrasing pattern inventory?
+      options:
+        licensed-independent-patterns: Derive recurring patterns independently from CC0 and CC BY papers, with source, licence, retrieval, and extraction provenance. Exclude Academic Phrasebank material.
+portable-sqlite-boundary:
+  questions:
+    policy:
+      question: Which persistence contract is shared by hosted and self-host adapters?
+      options:
+        synchronous-sqlite-capabilities: Use a provider-neutral contract for synchronous statements, typed queries and atomic transactions. Adapt Durable Object SQLite and Node's node:sqlite separately. Keep authorization and coordination with their existing owners.
+pre-push-checks:
+  questions:
+    policy:
+      question: What verification does the repository-managed pre-push hook select?
+      options:
+        fast-gate: Run the full fast quality gate before pushing.
+        affected-guardrails: Select guardrails and tests from the affected files. Fall back to full coverage when their impact cannot be bounded.
+        affected-deep-checks: Run affected guardrails and select Fallow and Stryker from the pushed changes. A mutation configuration change forces a full incremental refresh.
+        affected-plus-canary: Run affected guardrails and the selected Fallow and Stryker checks. For mutation configuration changes, mutate affected configured sources plus the stable canary. A selected check failure blocks the push.
+prepush-mutation-config:
+  questions:
+    policy:
+      question: Which mutation scope runs before a push that changes mutation configuration?
+      options:
+        refresh-full-report: Force-refresh the full incremental mutation report after deleting its ignored cache.
+        affected-plus-canary: Run affected configured sources and a stable canary for configuration changes. Keep the full incremental refresh available as an explicit manual command.
+prettier-cache:
+  questions:
+    policy:
+      question: How may local Prettier checks reuse earlier results?
+      options:
+        content-cache: Cache checks by file content in the ignored .cache/prettier location. A missing cache triggers a cold check.
+prettier-owned-files:
+  questions:
+    policy:
+      question: Which skill files belong to the repository's formatting baseline?
+      options:
+        format-owned-entrypoints: Check project-owned skill entrypoints. Exclude the vendored GitHub skills and upstream reference snapshots from Prettier.
+preview-source-navigation:
+  questions:
+    policy:
+      question: How is a location in rendered Preview mapped back to its authored Markdown file?
+      options:
+        composition-source-spans: Map sanitized parser offsets through composition source spans to file-qualified positions. For repeated occurrences prefer the match nearest the viewport. Linked scrolling follows the leading pane without moving the editor caret.
+private-corpus-mcp-authentication:
+  questions:
+    policy:
+      question: How may an external MCP client authenticate to a private user's corpus?
+      options:
+        existing-access-identity: Require the existing verified Cloudflare Access identity at the hosted endpoint. Defer delegated OAuth for generic clients pending a separate decision.
+        access-managed-oauth: Use the private Access application's Managed OAuth flow. Verify the signed user assertion and derive ownership from the verified email. Unmapped service tokens cannot select a user's corpus.
+private-highlight-geometry:
+  questions:
+    policy:
+      question: How is a saved text highlight located when a Library PDF is reopened or exported?
+      options:
+        page-and-quote: Retain its artifact, page, and exact quotation as an owner-private highlight.
+        normalized-lines: Retain normalized line rectangles for new highlights and export their geometry as PDF highlight annotations. Keep older quote-only highlights readable as page comments.
+private-package-promotion:
+  questions:
+    policy:
+      question: When can a source-local capability become a private package?
+      options:
+        evidence-gated-candidate: Require independent consumption, a distinct build or runtime need, a small typed API, demonstrated duplication or dependency leakage, tested consumers and measured cost. Record the owner, compatibility policy and reversal path in an ADR.
+private-pdf-annotation-storage:
+  questions:
+    policy:
+      question: Where are page notes and freehand drawings stored while editing a Library PDF?
+      options:
+        owner-library-markup: Store normalized page coordinates and markup in the owner's Reference Library. An explicit annotated export derives a PDF copy from the immutable source bytes.
+private-pdf-selection:
+  questions:
+    policy:
+      question: What does selecting text in an owner-private Library PDF do?
+      options:
+        read-only: Allow selection for reading without capturing a highlight.
+        ephemeral-draft: Create an ephemeral private highlight draft. Saving it requires an explicit owner action and does not share it with a project.
+private-pdf-tool-placement:
+  questions:
+    policy:
+      question: Which PDF controls should remain visible while a researcher reads or annotates?
+      options:
+        frequent-tools-visible: Keep paging, page indicator, search, Select, Note, Draw and annotation overview visible. Put layout, zoom, rotation and contents in View, and references, download and export in PDF actions.
+private-reader-inspector:
+  questions:
+    policy:
+      question: Where can a researcher inspect and edit annotations without permanently narrowing a private PDF page?
+      options:
+        transient-inspector: Keep persistent controls in the left rail. Open a transient annotation inspector for text capture, notes, and saved markups, and restore focus when it closes.
+production-manuscript-editor:
+  questions:
+    policy:
+      question: Which editor receives production manuscript input after the CodeMirror spike?
+      options:
+        native-textarea: Retain the native textarea. Keep CodeMirror, Yjs and Vim spike adapters development-only, outside the offline shell.
+production-release-preflight:
+  questions:
+    policy:
+      question: What must a production Worker deployment validate before uploading?
+      options:
+        validate-host-and-access: Require a real HTTPS custom hostname, the Access team domain and audience, Access authentication mode, and a successful strict Wrangler dry run.
+project-citation-profile:
+  questions:
+    policy:
+      question: Where are citation style and locale selected for publication?
+      options:
+        versioned-profile: Use the versioned project publication profile for preview and export. Preserve the profile with history and record its settings in the export manifest.
+project-creation-entry:
+  questions:
+    policy:
+      question: Where does project creation begin, and how are source ZIP choices confirmed?
+      options:
+        dedicated-project-creation-page: Start at /projects/new. Preview and review the starting point and setup before creation. Normalize a selected Markdown source ZIP in memory and bind the entry, bibliography and PDF choices to the preview digest.
+project-entry-selection:
+  questions:
+    policy:
+      question: Which Markdown file roots a project's composed manuscript?
+      options:
+        root-main: Use root main.md as the manuscript entry and resolve includes from authored project files.
+        persist-resolved-file: Persist the owner's explicitly selected Markdown file. Reject an unknown selection. When the owner omits it, prefer root main.md and then the first normalized Markdown path. Later renames and additions preserve the chosen file identity.
+project-file-quick-open:
+  questions:
+    policy:
+      question: What does the project quick-open shortcut search, and when does it open a file?
+      options:
+        transient-path-filter: Command-P or Control-P opens the Files rail's transient path filter in workspace mode. Enter opens the first matching Markdown file and returns focus to the editor.
+project-folder-moves:
+  questions:
+    policy:
+      question: What changes together when a researcher moves a project folder?
+      options:
+        atomic-tree-move: Move the folder and descendant file and folder paths, rewrite affected relative include directives, and record one project revision while preserving stable identities.
+project-highlight-adjustment:
+  questions:
+    policy:
+      question: How can a researcher correct the quote or rectangles of an individual highlight stroke?
+      options:
+        adjust-in-place: Address the annotation and stroke by stable identity, edit the quotation or bounded geometry in place, and retain the annotation's relationships.
+project-highlight-strokes:
+  questions:
+    policy:
+      question: What happens when a researcher edits or erases part of a multi-stroke project PDF highlight?
+      options:
+        stable-strokes: Keep one annotation identity with independently identified strokes. Erase the addressed stroke and guard deletion of the final stroke when the annotation has dependents.
+project-history-restore:
+  questions:
+    policy:
+      question: What does restoring a project revision do to intervening revisions and named milestones?
+      options:
+        new-head: Restore into a new head revision. Earlier revisions and immutable named milestones remain available.
+project-map-authority:
+  questions:
+    policy:
+      question: Can the project Map change the manuscript or maintain its own graph data?
+      options:
+        derived-readonly: Show a read-only Map beside Write, derived from authorized workspace resources. Selecting manuscript source returns to Write.
+project-pdf-library-owner:
+  questions:
+    policy:
+      question: Whose private Library may supply the PDFs attached to a linked project publication?
+      options:
+        project-owner-library: Resolve current attachments through the project owner's Library after verifying membership and the reference and artifact relationships.
+        explicit-member-source: The project owner's Library can supply its linked reference. A member can also explicitly link their own private source to a project publication, granting authenticated project members access to its PDFs.
+project-rail-width:
+  questions:
+    policy:
+      question: Where is the desktop project rail width stored and how is it bounded?
+      options:
+        local-bounded-width: Use one browser-local preference across projects and keep collapse independent. The default is 17rem. The resize control stores 208–384 CSS pixels (13–24rem at a 16px root) and contracts the available width to preserve pane minimums.
+project-reference-pdf-discovery:
+  questions:
+    policy:
+      question: Where does a researcher open papers connected to a project reference?
+      options:
+        research-rail-actions: The Research rail opens a sole authorized paper directly and offers Choose PDF through publication Context when several are linked. Use explicit project relationships and the authorized catalog.
+protected-main-checks:
+  questions:
+    policy:
+      question: Which checks and review conditions protect main?
+      options:
+        current-pr-and-three-required-jobs: Require an up-to-date pull request with resolved conversations and successful quality-fast, quality-browser and quality-mutation checks from GitHub Actions. Enforce the rule for administrators and disallow force pushes and deletion.
+public-edit-surface:
+  questions:
+    policy:
+      question: What editing surface does a valid project edit capability open?
+      options:
+        dedicated-edit-page: Serve a dedicated bounded editing page for authored Markdown, snapshot polling, PDF preview, revision-checked file replacement, and presence-only collaboration.
+        shared-editor-shell: Use the same source and preview shell as read-only links. Enable revision-checked autosave and presence for edit capabilities and expose only authorized controls.
+publication-export-composition:
+  questions:
+    policy:
+      question: What makes the LaTeX bundle and PDF agree on the manuscript and its citations?
+      options:
+        one-intermediate: Resolve the project entry, transclusions, cited references, and assets once into a source-mapped intermediate used for both outputs.
+publication-pdf-associations:
+  questions:
+    policy:
+      question: How does a publication become associated with a project PDF?
+      options:
+        explicit-association: Create an authorized, unique publication/PDF pair in the document room. The relationship is many-to-many, and removing a link preserves both resources.
+publication-structured-blocks:
+  questions:
+    policy:
+      question: How are tables and named footnotes carried into LaTeX and direct PDF exports?
+      options:
+        shared-block-projection: Project supported pipe tables and named footnotes from composed Markdown for both outputs. Preserve fenced code literally and leave unsupported structures as prose.
+quality-gate-order:
+  questions:
+    policy:
+      question: In what order do fast checks and browser verification run in the full quality gate?
+      options:
+        fast-then-browser: Run the fast checks first and then Playwright end-to-end verification.
+quality-gate-progress:
+  questions:
+    policy:
+      question: How can a developer tell whether a long-running full local gate is still working?
+      options:
+        phase-heartbeats: Run phases sequentially with live child output, report each phase and elapsed time, and emit a heartbeat every 30 seconds. Stop on the first failing phase.
+reader-related-pdf-navigation:
+  questions:
+    policy:
+      question: Which papers appear in the active PDF reader's switching control?
+      options:
+        explicit-shared-reference-links: List other authorized PDFs connected to the active paper through the same project reference, grouping by reference. Omit the control when there are no alternatives. Selecting one opens or focuses its resource-keyed Context tab.
+readme-screenshot:
+  questions:
+    policy:
+      question: How is the template README screenshot maintained?
+      options:
+        omit-tooling: Keep capture helpers and automation outside the baseline.
+        manual-asset: Allow a committed static README image and refresh it manually without a repository capture script.
+        local-script: Use a lightweight local capture script for the committed image. Keep CI outside the refresh workflow.
+        manual-refresh: Keep the committed image and let contributors refresh it manually outside automated development.
+        text-only: Remove the README application image and committed asset. Document any future return of the image explicitly.
+reference-library-contract-imports:
+  questions:
+    policy:
+      question: Which reference-library contracts should new consumers import?
+      options:
+        capability-modules: Import the narrow source-local module for the capability. The existing reference-library facade re-exports public contracts for older callers.
+remembered-editor-target:
+  questions:
+    policy:
+      question: How does a toolbar action find its manuscript target after focus leaves the editor?
+      options:
+        relative-range: Keep both ends of the last selection as Yjs-relative positions and resolve them against the current active file before applying the action.
+required-pr-mutation-verification:
+  questions:
+    policy:
+      question: What must the required pull-request mutation check prove for a nonempty affected scope?
+      options:
+        score-selected-mutants: Run a clean, affected Stryker mutation assessment. Require at least 90% changed-mutant coverage and 68% detection among covered mutants; an empty selection succeeds without running Stryker.
+        instrumented-dry-run: Run Stryker with --dryRunOnly against the selected scope. Instrument sources and execute covering tests in a clean sandbox. The required job does not execute mutants or produce a score; an empty selection succeeds.
+research-context-resource-tabs:
+  questions:
+    policy:
+      question: What happens when a researcher opens the same paper or publication twice in Context?
+      options:
+        focus-existing: Focus the existing kind-qualified resource tab. Preview is permanent, and following a resource keeps the other available tabs open.
+research-corpus-boundary:
+  questions:
+    policy:
+      question: Which research data belongs behind the independently deployable Research Corpus service?
+      options:
+        source-and-extraction-service: Research Corpus owns reusable source and artifact identities, original representations, provenance and bounded asynchronous extraction. Kirjolab retains manuscripts, membership, project-local aliases, claims and reviews.
+research-question-storage:
+  questions:
+    policy:
+      question: How are research questions, manuscript anchors and claim IDs recorded?
+      options:
+        markdown-question-ledger: Store each question under a level-two RQ heading in research-questions.md. Labelled list fields hold status, motivation, method, manuscript anchors and stable claim IDs.
+review-browser-identity:
+  questions:
+    policy:
+      question: What identifies a live review in its browser route?
+      options:
+        workspace-identity: Address a review through its project's existing workspace identity.
+        independent-review-id: Route by stable review ID and independent membership. Resolve legacy workspace-qualified review locations through a bounded migration adapter.
+review-export-modules:
+  questions:
+    policy:
+      question: How can a caller produce several review export formats from one revision-pinned input?
+      options:
+        formatter-facade: Use the review-export facade for deterministic JSON, tabular, PRISMA, and ZIP outputs. Individual formatters consume the authority types and package assembly composes their outputs.
+review-membership:
+  questions:
+    policy:
+      question: Does access to a project grant access to the associated live evidence review?
+      options:
+        project-associated-study: Coordinate the review as a project-associated study using the project's collaboration boundary.
+        independent-membership: Authorize membership on the independent review. Linking a project and review grants access to neither side. Publishing material into a project is an explicit revision-pinned operation.
+review-output-revision:
+  questions:
+    policy:
+      question: Which review data may a manuscript export resolve for a review-derived table or figure?
+      options:
+        pinned-study-revision: Derive artifacts from a versioned definition and one exact review revision. Later screening, extraction, or synthesis activity must not silently change a published artifact.
+reviewer-response-storage:
+  questions:
+    policy:
+      question: What is the authoritative record for external review responses?
+      options:
+        markdown-response-matrix: Keep the response matrix in reviewer-response.md and generate response letters as disposable exports. Collaborative comments remain a separate resource.
+revision-candidate-scope:
+  questions:
+    policy:
+      question: How much manuscript text does an applied revision candidate replace?
+      options:
+        whole-document: Represent the complete proposed Markdown and apply the necessary source splice.
+        anchored-selection: Capture the selected passage and revision before requesting a revision. Validate the pending candidate and replace only its current anchored target in a durable Yjs transaction.
+scholarly-provider-variants:
+  questions:
+    policy:
+      question: How many provider versions of one DOI can contribute metadata during reviewed refinement?
+      options:
+        first-provider: Deduplicate the ordered candidate list by DOI and accept selected fields from one named provider after checking its fingerprint.
+        compose-fields: Group variants by DOI and allow one to four providers to supply distinct fields. Refetch and verify all selected variants before one atomic update with field-level provenance.
+scholarly-resource-identity:
+  questions:
+    policy:
+      question: How are scholarly entities and their relationships addressed in the workspace?
+      options:
+        typed-resources: Use stable internal resource identities and explicit typed relationships for links such as cites, annotates, and used-in.
+searchable-pdf-text:
+  questions:
+    policy:
+      question: When should a private PDF page be sent for server-side OCR?
+      options:
+        missing-native-text: Extract native text first, rasterizing only pages without meaningful text. Limit each analysis to 200 pages and 40 OCR pages, and store fingerprint-qualified page text labelled native or OCR in the owner's Library.
+shared-annotated-pdf-copy:
+  questions:
+    policy:
+      question: Does a shared annotated PDF change when its owner edits annotations later?
+      options:
+        immutable-revocable-snapshot: Capture a complete bounded snapshot of the saved annotations and store the rendered copy privately. Subsequent edits require a new explicit share. The owner may recover the same URL or revoke access.
+source-capability-layout:
+  questions:
+    policy:
+      question: Where should browser entry points and feature implementation modules live?
+      options:
+        shallow-capability-directories: Keep app.ts, review-app.ts and service-worker.ts at the client root. Group feature implementations and colocated tests in shallow product directories and reserve app, platform and integrations for their documented roles.
+source-coverage-gate:
+  questions:
+    policy:
+      question: What verification does the baseline require when the repository contains runtime source?
+      options:
+        high-coverage: Require automated unit coverage for src/ and enforce high coverage thresholds before the change is ready.
+source-highlighting:
+  questions:
+    policy:
+      question: How can Markdown highlighting preserve the browser's native manuscript input?
+      options:
+        textarea-overlay: Keep the textarea as the editable source and derive a scroll-aligned, aria-hidden highlighting layer from its exact text.
+specification-and-tdd-skills:
+  questions:
+    policy:
+      question: When should contributors invoke to-spec and TDD?
+      options:
+        settled-spec-and-observable-behavior: Use to-spec on explicit request to capture settled decisions in the owning domain spec. Use TDD for observable runtime behavior or regressions at a stable public seam, in focused red-green slices.
+sqlite-migration-ledger:
+  questions:
+    policy:
+      question: How does a Durable Object know which SQLite migrations completed?
+      options:
+        atomic-ledger: Run ordered numbered migrations synchronously and commit each migration with its ledger entry in one transaction. A failed migration remains eligible for retry.
+stale-comment-reanchoring:
+  questions:
+    policy:
+      question: How may an open stale manuscript comment acquire a new passage target?
+      options:
+        verified-selection: Require an explicit selection and verify its file, excerpt, range, and revision. Update the same comment's selector and record a new project revision atomically.
+standalone-library:
+  questions:
+    policy:
+      question: Which project state loads when a researcher opens the standalone Library?
+      options:
+        project-free: Load the owner's Library and private reader without opening a project, loading manuscript state, or joining a collaboration socket.
+standalone-library-tabs:
+  questions:
+    policy:
+      question: Where do open private PDF tabs and their close controls appear in standalone Library mode?
+      options:
+        global-header: Show Library and its open private PDF tabs once in the global header. Give each document its own labelled close control.
+stored-project-templates:
+  questions:
+    policy:
+      question: Which data is copied from a personal project template into a new project?
+      options:
+        sanitized-seed: Copy Markdown files, folders, portable bibliography, and publication profile into an independent revision-zero project. Exclude binaries, collaborators, annotations, research data, and history.
+submission-layout:
+  questions:
+    policy:
+      question: How is submission layout selected for a project's PDF and LaTeX output?
+      options:
+        bounded-template: Record a supported submission template and paper size in the publication profile. Both exporters apply the corresponding pinned layout settings.
+svg-project-images:
+  questions:
+    policy:
+      question: Can an author upload an SVG to a project's figures directory?
+      options:
+        reject-svg: Accept the supported bounded raster formats and reject SVG.
+        validate-inert-svg: Accept a bounded inert SVG after validating the entire object. Reject active and external content and serve accepted SVGs under a restrictive sandbox policy.
+tablet-workspace-surfaces:
+  questions:
+    policy:
+      question: What does tablet landscape Split mode show before the three-column breakpoint?
+      options:
+        editor-and-context: Show authoring and Context side by side and omit the project rail in Split. Editor + navigation explicitly shows the rail. The simultaneous rail, authoring and Context layout begins at 90rem.
+template-update-packs:
+  questions:
+    policy:
+      question: How are later template maintenance changes delivered to adopters?
+      options:
+        reviewable-pack: Publish update metadata, migration guidance, and a focused patch in .template/updates/. Record applied IDs and verified baseline provenance in the adopting project.
+typescript-checking:
+  questions:
+    policy:
+      question: How can the project type-check with TypeScript 7 while tools still import the TypeScript 6 compiler API?
+      options:
+        compiler-alias: Run the TypeScript 7 binary for project checks and keep the TypeScript 6 compatibility package under the typescript dependency name.
+vim-input:
+  questions:
+    policy:
+      question: How does the optional Vim keymap deliver edits to the collaborative manuscript?
+      options:
+        textarea-events: Run a browser-local Normal/Insert/Visual command adapter over the existing textarea. Emit ordinary input events and preserve IME and browser shortcuts.
+wayfinding-record:
+  questions:
+    policy:
+      question: When should an uncertain initiative get a wayfinding map, and where does it live?
+      options:
+        explicit-local-map: On explicit request, keep one temporary docs/wayfinding/<effort>.md map per uncertain initiative. Promote settled constraints to architecture documents and feature behavior to its spec.
+web-capture-identity:
+  questions:
+    policy:
+      question: How are repeated captures of a changing web source represented?
+      options:
+        immutable-snapshots: Append immutable, timestamped captures under the same stable source identity. A project pins the exact capture used and can explicitly repin it.
+web-capture-placeholder:
+  questions:
+    policy:
+      question: What identifies a newly captured web source when the page provides no usable title?
+      options:
+        final-url: Use the normalized final URL as a placeholder title and report the missing metadata for later refinement.
+worker-health-endpoint:
+  questions:
+    policy:
+      question: How can tooling smoke-test the running Worker?
+      options:
+        json-health: Request /api/health for a JSON health response.
+worker-inline-script-policy:
+  questions:
+    policy:
+      question: How should Worker-rendered HTML attach executable client behavior?
+      options:
+        external-modules: "Serve typed client modules through explicit assets. The fast gate rejects inline scripts, event attributes, and javascript: URLs in Worker views."
+worker-routing-ownership:
+  questions:
+    policy:
+      question: Where do request routing, API responses, and HTML rendering belong?
+      options:
+        route-api-view: Compose requests in src/worker.ts, produce API responses in src/api/, and render HTML in src/views/.
+workers-test-bindings:
+  questions:
+    policy:
+      question: Can Worker-runtime tests open remote preview bindings?
+      options:
+        local-miniflare-only: Use local Miniflare bindings with remoteBindings set to false in the Workers Vitest configuration. Exercise remote-only AI through an explicit local test boundary.
+workspace-catalog-ownership:
+  questions:
+    policy:
+      question: How does an owner discover their workspaces without querying every DocumentRoom?
+      options:
+        owner-catalog: Keep a bounded discovery catalog in one SQLite-backed WorkspaceCatalog per owner and a separate DocumentRoom for each workspace.
+workspace-knowledge-graph:
+  questions:
+    policy:
+      question: How does the workspace graph identify the endpoints of repeated manuscript citations?
+      options:
+        typed-projection: Derive the graph from the authorized workspace snapshot. Deduplicate repeated citations and connect kind-qualified resource IDs.
+workspace-theme:
+  questions:
+    policy:
+      question: How does the browser choose and remember the workspace color theme?
+      options:
+        system-with-local-override: Follow the system color scheme by default. A browser-local Light or Dark preference overrides it through shared semantic color tokens.
+workspace-url-state:
+  questions:
+    policy:
+      question: Which workspace navigation state can be restored from a URL?
+      options:
+        authorized-bounded-targets: Encode bounded file, rail, mode, layout, active context, and PDF location. Validate resource identities against authorized snapshots and discard invalid targets.
+writing-assistant-host:
+  questions:
+    policy:
+      question: Where does an author return to the writing assistant after reviewing a candidate?
+      options:
+        permanent-assistant-tab: Keep a unique, permanent Writing assistant tab in Context. Drafting a revision opens a separate candidate review tab.
+writing-operation-target:
+  questions:
+    policy:
+      question: How is the text target chosen before a contextual writing operation calls a model?
+      options:
+        selection-then-scope: Use a nonempty researcher selection first. Otherwise resolve the remembered caret to a sentence, paragraph, section, or insertion point permitted by that operation and preview the target.
+zoomed-pdf-page-turns:
+  questions:
+    policy:
+      question: When can a horizontal gesture turn a page while a PDF is zoomed above its fitted size?
+      options:
+        pan-only: Reserve horizontal gestures for panning the zoomed page. Require fitted zoom for a gesture page turn.
+        turn-at-edge: Pan while the page has content in that direction. At the corresponding edge, allow a qualified swipe or accumulated trackpad gesture to turn one page.

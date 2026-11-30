@@ -1,6 +1,6 @@
 # Feature: Shared Reference Library
 
-The [citation-key pilot](./adr-pilot/README.md) compares three historical decisions about PDF key refinement against the current library and project-alias tests.
+The [PDF citation-key history](../../docs/adrs/README.md#pdf-citation-key-refinement) traces how ADR-076, ADR-083 and ADR-154 changed key refinement and links the current answers to the Library and project-alias tests.
 
 ## Blueprint
 
@@ -278,7 +278,7 @@ memory and makes citation aliases compete with stable source identity.
   a newly added, unlinked source can be inspected and connected to the project.
   This project-first
   workflow follows
-  [ADR-242](../../docs/adrs/implemented/ADR-242-scope-reference-imports-to-active-project.md).
+  [ADR-242](../../docs/adrs/implemented/ADR-242-scope-reference-imports-to-active-project.yaml).
 - `/library` exposes the same private Library and kind-qualified PDF reader
   without opening a project. This mode must not fetch a workspace snapshot,
   connect a collaboration socket, restore manuscript state, or expose project
@@ -638,7 +638,7 @@ memory and makes citation aliases compete with stable source identity.
   objects are retained. The source and saved private annotations remain intact.
   The action explains that visible text is preserved and should be reviewed
   before sharing: it does not redact identities typed into comments or pages.
-  See [ADR-251](../../docs/adrs/implemented/ADR-251-rewrite-anonymous-pdf-reviews.md).
+  See [ADR-251](../../docs/adrs/implemented/ADR-251-rewrite-anonymous-pdf-reviews.yaml).
 - **More PDF actions → Share annotated copy** opens an owner-only dialog.
   **Create share link** captures the selected PDF with all currently saved
   highlights, comments, page notes, and drawings. The dialog explains that
@@ -651,7 +651,7 @@ memory and makes citation aliases compete with stable source identity.
   not mutate the source artifact or private annotations. See the lifecycle in
   [Private Research Sharing](../private-research-sharing/spec.md) and storage
   rationale in
-  [ADR-249](../../docs/adrs/implemented/ADR-249-share-immutable-annotated-pdf-copies.md).
+  [ADR-249](../../docs/adrs/implemented/ADR-249-share-immutable-annotated-pdf-copies.yaml).
 - The private reader exposes a staged current-project handoff without changing
   those defaults: first add the bibliographic record, then explicitly review
   artifact rights, then explicitly share or revoke the PDF snapshot. Each saved
@@ -746,7 +746,7 @@ memory and makes citation aliases compete with stable source identity.
   companion table. Preserve active compressed objects while excluding obsolete
   object streams from the editing input. Bound parsing and decoded structure
   data, and reject unsupported or malformed structure before publishing bytes
-  under [ADR-250](../../docs/adrs/implemented/ADR-250-resolve-current-pdf-objects-before-editing.md).
+  under [ADR-250](../../docs/adrs/implemented/ADR-250-resolve-current-pdf-objects-before-editing.yaml).
 - `GET /api/library/pdfs/{id}/shares` lists active annotated-copy links for the
   authenticated owner, including recoverable URLs. `POST` creates one immutable
   sharing copy, with at most 20 active copies per artifact and the same 25 MB
@@ -861,6 +861,13 @@ memory and makes citation aliases compete with stable source identity.
 - Do not create a temporary or hidden project to host standalone library work.
 
 ### Validation
+
+To replay the four cases used in the [original citation-key experiment](https://github.com/bebraw/kirjolab/blob/8e11e6121eccb67082cf4e3f66b3a3556bd860ae/specs/reference-library/adr-pilot/README.md), run the focused tests from the repository root.
+
+```sh
+npm run test:workers -- src/durable-objects/reference-library.workers.test.ts src/durable-objects/document-room.workers.test.ts -t 'keeps PDF-origin keys refinable after project linking|derives project aliases and bibliography from shared reference snapshots'
+npm test -- src/api/reference-library.test.ts -t 'propagates a refined generated key to matching project aliases|previews Crossref metadata without mutation and applies only a reviewed fingerprint'
+```
 
 - Adapter tests prove Browser Run routing fulfills only the exact analyzer
   document, queued PDF, and generated PDF.js worker and aborts every other URL.

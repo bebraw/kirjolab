@@ -205,7 +205,7 @@ the precise route, validation, persistence, and regression requirements.
   reading retains the full dynamic viewport. Desktop, tablet, and phone browser
   coverage checks both color themes, reload persistence, keyboard recovery,
   usable Library menus, and separation from PDF controls. See
-  [ADR-252](../../docs/adrs/implemented/ADR-252-place-navigation-restore-in-surface-controls.md).
+  [ADR-252](../../docs/adrs/implemented/ADR-252-place-navigation-restore-in-surface-controls.yaml).
   The application locks browser viewport scaling with fixed-scale viewport
   metadata and root `touch-action: pan-x pan-y`, while retaining ordinary page
   panning and the PDF reader's explicit custom gesture policy. On coarse-pointer

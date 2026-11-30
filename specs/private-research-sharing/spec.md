@@ -28,7 +28,7 @@ annotated PDF copy for a recipient without an account.
   highlights, comments, page notes, and drawings. Later private edits require
   another explicit share; the existing link's bytes do not change. The storage,
   capability, and backup boundary is recorded in
-  [ADR-249](../../docs/adrs/implemented/ADR-249-share-immutable-annotated-pdf-copies.md).
+  [ADR-249](../../docs/adrs/implemented/ADR-249-share-immutable-annotated-pdf-copies.yaml).
 - The owner can recover, open, copy, and revoke existing PDF links. Anyone with
   an active link can read or download its copy without signing in. Revocation
   or permanent source deletion removes future access; already downloaded
@@ -61,7 +61,7 @@ annotated PDF copy for a recipient without an account.
   atomically and reads at most the existing 25 MB source PDF limit. A PDF with
   no saved annotations may still be shared as a snapshot.
 - Snapshot rendering uses the source PDF's authoritative current objects under
-  [ADR-250](../../docs/adrs/implemented/ADR-250-resolve-current-pdf-objects-before-editing.md).
+  [ADR-250](../../docs/adrs/implemented/ADR-250-resolve-current-pdf-objects-before-editing.yaml).
   A malformed or unsupported structure fails before a sharing copy or token is
   published. Existing copies remain immutable; corrected rendering takes effect
   when the owner explicitly creates a new copy.

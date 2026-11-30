@@ -3,7 +3,7 @@
   "title": "Record template source provenance",
   "status": "implemented",
   "risk": "low",
-  "adrs": ["docs/adrs/implemented/ADR-032-add-template-update-packs.md"],
+  "adrs": ["docs/adrs/implemented/ADR-032-add-template-update-packs.yaml"],
   "touches": ["package.json", ".template/updates/", "ARCHITECTURE.md", "docs/", "specs/"],
   "checks": ["npm run format:check", "npm run check:adrs", "npm run ci:local"]
 }

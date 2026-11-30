@@ -4,7 +4,7 @@
   "status": "implemented",
   "risk": "low",
   "supersedes": [],
-  "adrs": ["docs/adrs/implemented/ADR-174-report-dependency-costs-reproducibly.md"],
+  "adrs": ["docs/adrs/implemented/ADR-174-report-dependency-costs-reproducibly.yaml"],
   "touches": ["package.json", "scripts/", "docs/development.md", "specs/quality-gate/spec.md"],
   "checks": ["npm run test:tooling", "npm run diagnostics:dependencies", "npm run ci:local"]
 }

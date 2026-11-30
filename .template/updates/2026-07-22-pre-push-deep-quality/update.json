@@ -3,7 +3,7 @@
   "title": "Run deep quality checks before push",
   "status": "implemented",
   "risk": "medium",
-  "adrs": ["docs/adrs/implemented/ADR-162-run-deep-quality-checks-before-push.md"],
+  "adrs": ["docs/adrs/implemented/ADR-162-run-deep-quality-checks-before-push.yaml"],
   "touches": [".githooks/pre-push", ".fallowrc.json", "package.json", "scripts/", "docs/", "specs/", "ARCHITECTURE.md"],
   "checks": [
     "npm run test:tooling",

@@ -3,7 +3,7 @@
   "title": "Remove a stale README screenshot",
   "status": "implemented",
   "risk": "low",
-  "adrs": ["docs/adrs/implemented/ADR-070-remove-the-readme-screenshot.md"],
+  "adrs": ["docs/adrs/implemented/ADR-070-remove-the-readme-screenshot.yaml"],
   "touches": ["README.md", "docs/screenshots/home.png"],
   "checks": ["npm run format:check"]
 }

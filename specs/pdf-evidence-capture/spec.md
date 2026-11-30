@@ -16,7 +16,7 @@ with an authored passage.
   PDF.js owns the page views, canvas and text rendering, scroll and spread
   modes, and scale changes. The workspace coordinator supplies typed
   selection, highlight, and page-change hooks.
-  [ADR-256](../../docs/adrs/implemented/ADR-256-use-pdfjs-viewer-components.md)
+  [ADR-256](../../docs/adrs/implemented/ADR-256-use-pdfjs-viewer-components.yaml)
 - `src/client/context/pdf-context-session.ts` owns the bound viewer's active
   document identity, authorized load application, stale-completion rejection,
   scroll restoration, navigation-document setup, failure routing, captured

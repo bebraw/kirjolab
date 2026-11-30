@@ -265,7 +265,7 @@ and 250,000-character startup. Its isolated bundle measured 772,100 raw bytes
 and 257,760 gzip bytes. Physical iPad input, real IME composition,
 forced-colors, and screen-reader editing remain unverified.
 
-[ADR-182](./adrs/implemented/ADR-182-retain-native-editor-after-codemirror-spike.md)
+[ADR-182](./adrs/implemented/ADR-182-retain-native-editor-after-codemirror-spike.yaml)
 therefore retains the native textarea and keeps CodeMirror outside production.
 The experiment is reproducible with `npm run spike:codemirror`.
 
@@ -308,7 +308,7 @@ while runtime-defined macros remained preserved but uninterpreted. The isolated
 parser measured 251,007 raw bytes and 59,176 gzip bytes before adding an
 AST-to-Scholarmark adapter.
 
-[ADR-184](./adrs/implemented/ADR-184-retain-bounded-latex-converter.md)
+[ADR-184](./adrs/implemented/ADR-184-retain-bounded-latex-converter.yaml)
 therefore retains the bounded converter. The proposed adapter would still own
 most Kirjolab conversion and diagnostic policy and did not meet the gate that
 adoption delete the handwritten lexical layer. The experiment is reproducible
@@ -343,13 +343,13 @@ dragging, no alternate layouts or clustering, and no shared graph-runtime
 selection model. Project-map actions remain keyboard-operable DOM controls and
 citation-network actions remain available through the complete provenance list.
 
-[ADR-185](./adrs/implemented/ADR-185-defer-graph-renderer-adoption.md) therefore
+[ADR-185](./adrs/implemented/ADR-185-defer-graph-renderer-adoption.yaml) therefore
 defers Cytoscape.js until a second trigger is committed. The domain projections
 remain renderer-neutral so that later adoption does not require a data-model
 migration.
 
 Follow-up on 2026-07-29: addressable trail navigation committed pan and zoom as
-a second interaction trigger. [ADR-191](./adrs/implemented/ADR-191-adopt-cytoscape-for-citation-graphs.md)
+a second interaction trigger. [ADR-191](./adrs/implemented/ADR-191-adopt-cytoscape-for-citation-graphs.yaml)
 therefore adopts a lazy Cytoscape runtime for the citation network while
 leaving the project map and both graphs' accessible DOM actions unchanged.
 
@@ -375,7 +375,7 @@ boundaries more cheaply.
 
 #### Outcome
 
-[ADR-186](./adrs/implemented/ADR-186-promote-source-modules-through-evidence-gates.md)
+[ADR-186](./adrs/implemented/ADR-186-promote-source-modules-through-evidence-gates.yaml)
 defines separate gates for source-local modules, private workspace packages,
 and public packages. No current boundary passes every consumer, lifecycle,
 contract, and ownership gate, so the repository remains one private npm package.

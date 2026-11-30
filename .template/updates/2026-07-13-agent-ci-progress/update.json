@@ -4,7 +4,7 @@
   "status": "implemented",
   "risk": "low",
   "supersedes": [],
-  "adrs": ["docs/adrs/implemented/ADR-072-report-local-ci-progress.md"],
+  "adrs": ["docs/adrs/implemented/ADR-072-report-local-ci-progress.yaml"],
   "touches": [
     "package.json",
     "scripts/run-local-ci.mjs",

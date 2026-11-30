@@ -4,7 +4,7 @@
   "status": "implemented",
   "risk": "medium",
   "supersedes": [],
-  "adrs": ["docs/adrs/implemented/ADR-236-use-dependency-review-for-audit-outages.md"],
+  "adrs": ["docs/adrs/implemented/ADR-236-use-dependency-review-for-audit-outages.yaml"],
   "touches": [".github/workflows/ci.yml", "package.json", "scripts/", "docs/", "specs/"],
   "checks": ["npm run test:tooling", "npm run security:audit", "npm run ci:local"]
 }

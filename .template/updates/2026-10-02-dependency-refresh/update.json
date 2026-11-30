@@ -5,9 +5,9 @@
   "risk": "medium",
   "supersedes": [],
   "adrs": [
-    "docs/adrs/implemented/ADR-009-split-fast-and-browser-verification.md",
-    "docs/adrs/implemented/ADR-011-upgrade-runtime-baseline-to-node-24.md",
-    "docs/adrs/implemented/ADR-052-test-durable-objects-in-workers-runtime.md"
+    "docs/adrs/implemented/ADR-009-split-fast-and-browser-verification.yaml",
+    "docs/adrs/implemented/ADR-011-upgrade-runtime-baseline-to-node-24.yaml",
+    "docs/adrs/implemented/ADR-052-test-durable-objects-in-workers-runtime.yaml"
   ],
   "touches": [
     "package.json",
