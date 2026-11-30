@@ -4,7 +4,7 @@
   "status": "implemented",
   "risk": "low",
   "supersedes": [],
-  "adrs": ["docs/adrs/implemented/ADR-212-use-cloudflare-mcp-as-platform-knowledge.md"],
+  "adrs": ["docs/adrs/implemented/ADR-212-use-cloudflare-mcp-as-platform-knowledge.yaml"],
   "touches": [".codex/skills/", ".github/skills/", "AGENTS.md", "ARCHITECTURE.md", "specs/"],
   "checks": ["npm run format:check"]
 }

@@ -4,7 +4,7 @@
   "status": "implemented",
   "risk": "low",
   "supersedes": [],
-  "adrs": ["docs/adrs/implemented/ADR-208-validate-the-adr-registry.md"],
+  "adrs": ["docs/adrs/implemented/ADR-208-validate-the-adr-registry.yaml"],
   "touches": ["package.json", "scripts/", "docs/adrs/", "specs/quality-gate/spec.md"],
   "checks": ["npm run check:adrs", "npm run test:tooling", "npm run ci:local"]
 }

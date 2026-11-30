@@ -1,0 +1,26 @@
+adrSchema: 1
+id: ADR-204
+title: Use Portable Writing Workflow Files
+status: implemented
+date: 2026-07-16
+rules:
+  - id: canonical-writing-workflows
+    answers:
+      policy: conventional-markdown-files
+    evidence:
+      - src/client/editor/writing-workflow-panel.test.ts
+context: |-
+  Research diaries and similar author-managed writing workflows need durable,
+  collaborative state. Browser-local state would not travel with an export, while
+  new service-private tables would duplicate the existing project-file system.
+decision: |-
+  Represent author-managed writing workflows as conventional, uniquely named
+  Markdown project files. Guide surfaces may create, open, and derive bounded
+  summaries from these files, but the Markdown remains canonical.
+consequences: |-
+  - Workflow material remains portable, editable, collaborative, and versioned.
+  - Each workflow needs an explicit filename and a tolerant Markdown convention.
+  - Derived guide summaries cannot become the only representation of workflow state.
+alternatives: |-
+  - Browser-local workflow state was rejected because it is neither collaborative nor portable.
+  - Dedicated database resources were rejected because they add a second authoring model for prose-like material.

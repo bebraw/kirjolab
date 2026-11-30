@@ -4,7 +4,7 @@
   "status": "implemented",
   "risk": "low",
   "supersedes": ["2026-06-12-incremental-local-mutation"],
-  "adrs": ["docs/adrs/implemented/ADR-134-keep-mutation-explicit.md"],
+  "adrs": ["docs/adrs/implemented/ADR-134-keep-mutation-explicit.yaml"],
   "touches": ["scripts/", "docs/", "specs/"],
   "checks": ["npm run quality:gate", "npm run ci:local"]
 }

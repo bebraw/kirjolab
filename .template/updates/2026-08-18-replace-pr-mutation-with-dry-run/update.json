@@ -4,7 +4,7 @@
   "status": "implemented",
   "risk": "medium",
   "supersedes": ["2026-08-03-bound-pr-mutation-ci"],
-  "adrs": ["docs/adrs/implemented/ADR-225-use-instrumented-dry-run-for-required-mutation-ci.md"],
+  "adrs": ["docs/adrs/implemented/ADR-225-use-instrumented-dry-run-for-required-mutation-ci.yaml"],
   "touches": [
     ".github/workflows/ci.yml",
     "package.json",

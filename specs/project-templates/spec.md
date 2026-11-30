@@ -85,7 +85,7 @@ without copying private research or creating a live dependency on the source.
   editor `?create=1` links redirect there. The page initializes neither the
   manuscript editor nor project collaboration/offline state. Source ZIPs and
   native ZIPs share **Import project ZIP**; LaTeX and GitHub remain explicit
-  starting points. [ADR-243](../../docs/adrs/implemented/ADR-243-guide-project-creation-and-normalize-source-archives.md)
+  starting points. [ADR-243](../../docs/adrs/implemented/ADR-243-guide-project-creation-and-normalize-source-archives.yaml)
   records this boundary.
 
 ### API Contracts

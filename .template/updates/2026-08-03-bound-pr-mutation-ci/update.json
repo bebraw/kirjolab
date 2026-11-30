@@ -4,7 +4,7 @@
   "status": "implemented",
   "risk": "medium",
   "supersedes": ["2026-06-13-github-only-mutation-ci", "2026-07-14-ignore-static-mutants-locally", "2026-07-16-keep-mutation-explicit"],
-  "adrs": ["docs/adrs/implemented/ADR-216-bound-pull-request-mutation-ci.md"],
+  "adrs": ["docs/adrs/implemented/ADR-216-bound-pull-request-mutation-ci.yaml"],
   "touches": [".github/workflows/ci.yml", "package.json", "scripts/", "stryker.pr.config.mjs", "docs/", "specs/"],
   "checks": ["npm run test:tooling", "npm run quality:gate", "npm run ci:local"]
 }

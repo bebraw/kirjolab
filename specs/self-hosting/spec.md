@@ -20,7 +20,7 @@ portability work attached to explicit contracts.
 - The image pins Node.js 24.22.1, installs from `package-lock.json`, builds the
   browser assets during image construction, and runs Wrangler directly as the
   non-root `node` user behind Compose's init process.
-  [ADR-011](../../docs/adrs/implemented/ADR-011-upgrade-runtime-baseline-to-node-24.md)
+  [ADR-011](../../docs/adrs/implemented/ADR-011-upgrade-runtime-baseline-to-node-24.yaml)
   records the temporary deferral of the newer Node security release.
 - The profile uses `AUTH_MODE=local`. It must remain loopback-only because the
   local identity and optional test identity header are not a public trust

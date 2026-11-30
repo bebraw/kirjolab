@@ -170,8 +170,13 @@ failures quickly during normal development.
       before allowing exhausted npm audit transport failures, while completed
       audit reports, local CI, and pushes to `main` remain fail-closed.
 - [ ] Worker-runtime tests run without Cloudflare preview sessions, account credentials, or remote binding availability.
-- [ ] The ADR registry guard rejects duplicate identifiers, mismatched headings,
-      missing lifecycle metadata, absent index entries, and broken local ADR links.
+- [ ] The ADR registry guard checks each canonical YAML record and the proposal
+      template. It rejects duplicate or mismatched IDs, invalid lifecycle metadata,
+      missing or stale index entries, broken ADR links and unresolved relations.
+- [ ] The [ADR replay](../../docs/adrs/README.md#query-the-decision-log) reads
+      those same records. Its explicit `--check` verifies rule coverage, revision
+      chains, evidence paths and the generated answers. Test files, browser
+      suites and written policies can each support a current answer.
 - [ ] The affected guardrail path scopes formatting, JavaScript syntax checks, Worker client-code checks, package audit, and unit tests to affected files when possible.
 - [ ] The affected test gate runs tests related to affected runtime files, runs affected unit test files directly, and falls back to full coverage for broad test environment changes or affected runtime files with no related tests.
 - [ ] The advisory codebase diagnostics report changed-code readability risk, whole-repo health, hotspots, duplication, and cleanup evidence without becoming part of the hard quality gate.
@@ -421,8 +426,10 @@ failures quickly during normal development.
 - The Worker client-code guard must fail on inline script blocks without a `src`, inline event-handler attributes, and `javascript:` URLs in Worker/view runtime files while allowing external scripts from the typed client build.
 - The ADR registry guard must run in the fast gate and affected guardrails when
   ADR records, their index, or the validator change.
-- The ADR registry guard must reject lifecycle status text outside Proposed,
-  Accepted, Implemented, and explicit full or partial supersession forms.
+- The ADR registry guard must enforce the YAML lifecycle statuses `proposed`,
+  `accepted`, `implemented` and `superseded`. A partially superseded record
+  keeps its lifecycle status and identifies the affected decisions in its
+  relationship fields.
 - The affected guardrail path must pass only affected Worker/view runtime files to the Worker client-code guard.
 - The affected guardrail path must run JavaScript syntax checks only for affected JavaScript files.
 - The affected guardrail path must run package audit only when package metadata or lockfiles change.

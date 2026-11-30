@@ -35,7 +35,7 @@
 - Document reusable conventions instead of one-off preferences.
 - Add or update a template update pack in `.template/updates/` when a reusable template maintenance change should be portable to downstream projects.
 - Treat every lasting architectural decision as explicit documentation work, not implied context.
-- Add or update an ADR in `docs/adrs/` in the same change set whenever a decision introduces or changes a lasting architectural constraint, selects between credible alternatives, or supersedes an earlier architecture decision. Keep drafts in `docs/adrs/proposed/`, approved-but-not-yet-implemented decisions in `docs/adrs/accepted/`, and implemented decisions in `docs/adrs/implemented/`.
+- Add or update the canonical YAML ADR in `docs/adrs/` in the same change set whenever a decision introduces or changes a lasting architectural constraint, selects between credible alternatives, or supersedes an earlier architecture decision. Start from the [proposal template](docs/adrs/proposed/ADR-000-template.yaml). Keep drafts in `proposed/`, approved decisions awaiting implementation in `accepted/`, and implemented or superseded decisions in `implemented/`. Update the [ADR index and rule histories](docs/adrs/README.md) with the record.
 - Record global architecture rules in `ARCHITECTURE.md` and feature-level contracts in `specs/{feature-domain}/spec.md`.
 - Treat completed feature work as spec work: create a new `specs/{feature-domain}/spec.md` or update the relevant existing spec in the same change set whenever feature behavior, contracts, workflows, or quality guardrails change.
 - Prefer native `npm run ci:local` before relying on remote CI. Use the optional

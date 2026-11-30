@@ -12,7 +12,7 @@ understand and forced project bootstrap on users who intended to work
 elsewhere.
 
 The application exposes task-oriented browser routes without renaming project
-storage or APIs. [ADR-151](../../docs/adrs/implemented/ADR-151-model-reviews-as-independent-resources.md)
+storage or APIs. [ADR-151](../../docs/adrs/implemented/ADR-151-model-reviews-as-independent-resources.yaml)
 completes the review transition: reviews now have stable identities, access,
 lifecycle, and project relationships independent of manuscript projects while
 legacy project-associated review locations remain bounded compatibility

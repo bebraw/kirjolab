@@ -5,9 +5,9 @@
   "risk": "medium",
   "supersedes": [],
   "adrs": [
-    "docs/adrs/implemented/ADR-011-upgrade-runtime-baseline-to-node-24.md",
-    "docs/adrs/implemented/ADR-232-adopt-local-ci-canonical-interface.md",
-    "docs/adrs/implemented/ADR-233-adopt-stryker-10-with-a-temporary-score-floor.md"
+    "docs/adrs/implemented/ADR-011-upgrade-runtime-baseline-to-node-24.yaml",
+    "docs/adrs/implemented/ADR-232-adopt-local-ci-canonical-interface.yaml",
+    "docs/adrs/implemented/ADR-233-adopt-stryker-10-with-a-temporary-score-floor.yaml"
   ],
   "touches": [
     "package.json",

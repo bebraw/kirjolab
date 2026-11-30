@@ -4,7 +4,7 @@
   "status": "implemented",
   "risk": "medium",
   "supersedes": [],
-  "adrs": ["docs/adrs/implemented/ADR-143-fingerprint-browser-shell-assets.md"],
+  "adrs": ["docs/adrs/implemented/ADR-143-fingerprint-browser-shell-assets.yaml"],
   "touches": ["package.json", "scripts/", "src/client/", "src/worker.ts", "docs/", "specs/"],
   "checks": ["npm run build", "npm run quality:gate", "npm run ci:local"]
 }

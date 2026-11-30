@@ -107,7 +107,7 @@ without accidentally widening access to another resource.
   no Library/project APIs or annotation mutations. Revocation and permanent
   source deletion remove future access. Its lifecycle is defined in
   [Private Research Sharing](../private-research-sharing/spec.md) and
-  [ADR-249](../../docs/adrs/implemented/ADR-249-share-immutable-annotated-pdf-copies.md).
+  [ADR-249](../../docs/adrs/implemented/ADR-249-share-immutable-annotated-pdf-copies.yaml).
 - `GET /edit/{locator}.{secret}/socket` revalidates the edit capability and
   exact same-origin `Origin` before joining writer presence. The socket receives
   and sends current-revision caret/selection controls but never receives Yjs

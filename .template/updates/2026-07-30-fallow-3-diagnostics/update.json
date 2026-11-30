@@ -4,7 +4,7 @@
   "status": "implemented",
   "risk": "medium",
   "supersedes": ["2026-06-17-advisory-fallow-diagnostics"],
-  "adrs": ["docs/adrs/implemented/ADR-033-add-advisory-fallow-diagnostics.md"],
+  "adrs": ["docs/adrs/implemented/ADR-033-add-advisory-fallow-diagnostics.yaml"],
   "touches": [
     "package.json",
     "package-lock.json",

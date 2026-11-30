@@ -39,7 +39,7 @@ policy. `@cloudflare/vitest-plugin` 1.8.1 accepts Vitest `^4.1.0 || ^5.0.0`,
 so Vitest and V8 coverage now advance together to 5.1.0. Keep Node declarations
 on the supported Node 24 major, inspect peer requirements before subsequent
 upgrades, and do not use forced installs to bypass them. See the dated
-amendment in [ADR-052](./adrs/implemented/ADR-052-test-durable-objects-in-workers-runtime.md).
+amendment in [ADR-052](./adrs/implemented/ADR-052-test-durable-objects-in-workers-runtime.yaml).
 
 Node 24.22.1 is a temporary pin for deployment compatibility, approved on
 November 12. Two Cloudflare builds failed while installing 24.22.3 before npm ran;
@@ -48,7 +48,7 @@ root cause is unconfirmed. The November 11
 [Node 24.22.3 security release](https://nodejs.org/en/blog/release/v24.22.3)
 and its security fixes remain deferred. Revisit the pin when Cloudflare can
 install that release, then repeat the runtime and deployment checks. See
-[ADR-011](./adrs/implemented/ADR-011-upgrade-runtime-baseline-to-node-24.md).
+[ADR-011](./adrs/implemented/ADR-011-upgrade-runtime-baseline-to-node-24.yaml).
 
 Research Corpus uses MCP server and core 2.4.0 with Zod 4.6.7. The November 18
 audit remediation replaces the Agents wrapper with the SDK's own stateless
@@ -58,7 +58,7 @@ CORS boundaries remain in place. The MCP client, legacy SDK, and retired MCP
 overrides remain absent. For future upgrades, inspect the installed graph,
 then run the production audit, type checks, MCP contract tests, Workers tests,
 full native CI, and production dry run. See
-[ADR-253](./adrs/implemented/ADR-253-use-the-mcp-sdk-handler-directly.md).
+[ADR-253](./adrs/implemented/ADR-253-use-the-mcp-sdk-handler-directly.yaml).
 
 `picomatch@4.0.7` remains in development-only tooling. As of November 18,
 [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) has no
@@ -122,7 +122,7 @@ backup, or production recovery.
 
 Keep a reusable capability source-local until an architectural review shows
 that package boundaries solve a demonstrated build or dependency problem. Under
-[ADR-186](./adrs/implemented/ADR-186-promote-source-modules-through-evidence-gates.md),
+[ADR-186](./adrs/implemented/ADR-186-promote-source-modules-through-evidence-gates.yaml),
 ordinary reuse within Kirjolab is not enough.
 
 Before adding a private package candidate, verify all of the following:

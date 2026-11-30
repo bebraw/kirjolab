@@ -4,7 +4,7 @@
   "status": "implemented",
   "risk": "low",
   "supersedes": [],
-  "adrs": ["docs/adrs/implemented/ADR-098-ignore-static-mutants-locally.md"],
+  "adrs": ["docs/adrs/implemented/ADR-098-ignore-static-mutants-locally.yaml"],
   "touches": ["package.json", "docs/development.md", "specs/quality-gate/spec.md"],
   "checks": ["npm run mutation:incremental", "npm run quality:gate", "npm run ci:local"]
 }

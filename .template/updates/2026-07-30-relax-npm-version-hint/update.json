@@ -4,7 +4,7 @@
   "status": "implemented",
   "risk": "low",
   "supersedes": [],
-  "adrs": ["docs/adrs/implemented/ADR-015-relax-npm-version-enforcement.md"],
+  "adrs": ["docs/adrs/implemented/ADR-015-relax-npm-version-enforcement.yaml"],
   "touches": ["package.json", "docs/development.md"],
   "checks": ["npm install --package-lock-only --ignore-scripts", "npm run format:check"]
 }

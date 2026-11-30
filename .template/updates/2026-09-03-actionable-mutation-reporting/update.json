@@ -4,7 +4,7 @@
   "status": "implemented",
   "risk": "low",
   "supersedes": [],
-  "adrs": ["docs/adrs/implemented/ADR-233-adopt-stryker-10-with-a-temporary-score-floor.md"],
+  "adrs": ["docs/adrs/implemented/ADR-233-adopt-stryker-10-with-a-temporary-score-floor.yaml"],
   "touches": ["package.json", "stryker.config.mjs", "scripts/", "docs/", "specs/"],
   "checks": [
     "node --test scripts/report-mutation-results.test.mjs scripts/run-mutation.test.mjs",
