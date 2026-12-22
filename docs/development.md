@@ -690,7 +690,17 @@ CI, remote workflows, README media, and the reusable template baseline.
 
 Template update packs live under `.template/updates/`. Use them to port later template maintenance changes into projects that already use this template or one of its capability kits. Each pack has metadata, a migration guide, and a focused patch to try first; when the patch does not apply cleanly, use the guide to adapt the change to the target project's conventions.
 
+## Symbol navigation
+
+Run `npm run diagnostics:explore -- parseCitationKeys` to follow a citation from `src/client/citation/citations.ts` to the workspace preview and tests. Try `OutlineSumm` for ranked suggestions or `src/client/citation/citations.ts:isSafeCitationLocator` for a local helper. Copy a listed `file:symbol` or `file:symbol@line,column` to resolve ambiguity.
+
+TypeScript resolves relative imports, aliases and wildcard re-exports within the JavaScript and TypeScript files listed by Fallow. Output is bounded. The separate Fallow trace for exports is syntactic. Check source and project type information for generated Worker declarations, dependency types, path mappings and dynamic calls.
+
+Lookups work without setup. For repeated queries, `npm run diagnostics:index` creates or refreshes an ignored `.fallow/navigation.sqlite`. The first exact query saves reference locations. Edits invalidate all cached references. Source bodies stay out of SQLite. `npm run diagnostics:index -- --status` checks freshness without refreshing. If storage is unavailable, lookups fall back to live analysis. Stop other queries and run `npm run diagnostics:index -- --clear` to remove the database and return to live lookup.
+
 ## Write Boundaries
+
+Only explicit navigation index creation enables writes to `.fallow/navigation.sqlite` and its temporary SQLite journal. Keep both local and untracked.
 
 Keep workflow write targets explicit and documented. Generated CSS and browser bundles belong in `.generated/`, including versioned Markdown and PDF runtime assets under `.generated/assets/` and the private paper-import staging directory at `.generated/paper-import-package/`; ignored Build Week submission images and captions belong in `.generated/build-week-media/`; Lighthouse reports belong in `reports/lighthouse/`; coverage reports belong in `reports/coverage/`; mutation reports belong in `reports/mutation/`; Stryker temporary sandboxes belong in `.stryker-tmp/`; Prettier's disposable content cache belongs in ignored `.cache/prettier`; optional Fallow caches belong in ignored `.fallow/`; Local CI caches belong under Local CI's managed cache directory; template update packs belong in `.template/updates/`; and local secrets belong in untracked files such as `.dev.vars` or `.env.local-ci`.
 

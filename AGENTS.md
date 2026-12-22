@@ -48,6 +48,7 @@
 - Treat `npm run typecheck` as part of the baseline gate whenever TypeScript files or typed tooling config are involved.
 - Treat high automated test coverage as part of done work for `src/` code. The baseline gate should fail when `src/` code exists without matching unit coverage.
 - Keep new workflow write targets explicit and documented instead of adding ad hoc file writes.
+- Use `npm run diagnostics:explore -- symbol` for declarations and TypeScript references. Partial names suggest targets. Use `file:symbol` for ambiguity. Verify Fallow's syntactic import traces against source and tests. See [symbol navigation](docs/development.md#symbol-navigation).
 - Use targeted checks while iterating, then run `npm run ci:local` before treating a non-documentation change as ready.
 - For documentation-only changes that do not alter executable config, generated artifacts, package metadata, source code, or tests, skip `npm run ci:local` and use the smallest relevant local checks such as `npm run format:check`.
 

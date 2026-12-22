@@ -48,6 +48,7 @@ No accepted-but-unimplemented ADRs.
 
 | ADR                                                                                         | Status               | Summary                                                                                                         |
 | ------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------- |
+| [ADR-258](./implemented/ADR-258-explore-symbols-on-demand.yaml)                             | Implemented          | Explore symbols with TypeScript and Fallow, with optional local SQLite indexing.                                |
 | [ADR-257](./implemented/ADR-257-store-canonical-yaml-decisions.yaml)                        | Implemented          | Author and query one YAML record per decision in the existing lifecycle directories.                            |
 | [ADR-256](./implemented/ADR-256-use-pdfjs-viewer-components.yaml)                           | Implemented          | Delegate paper layout, zoom, and page rendering to PDF.js viewer components under Kirjolab's evidence tools.    |
 | [ADR-255](./implemented/ADR-255-package-the-gateway-model-companion.yaml)                   | Implemented          | Distribute the forwarding companion through npm and support one authenticated HTTPS model gateway.              |
@@ -1659,6 +1660,14 @@ Current decision [ADR-114](implemented/ADR-114-accept-inert-svg-project-images.y
 - Can an author upload an SVG to a project's figures directory? — Accept a bounded inert SVG after validating the entire object. Reject active and external content and serve accepted SVGs under a restrictive sandbox policy.
 
 History [ADR-111](implemented/ADR-111-store-project-images-as-assets.yaml) → [ADR-114](implemented/ADR-114-accept-inert-svg-project-images.yaml)
+
+### `symbol-navigation`
+
+Current decision [ADR-258](implemented/ADR-258-explore-symbols-on-demand.yaml) · [Verification](../../scripts/explore-symbol.test.mjs)
+
+- How can contributors explore declarations and references without mandatory project state? — Run diagnostics:explore live by default. Only diagnostics:index creates a disposable local index. Refresh it on source changes and fall back to live lookup if unavailable.
+
+History [ADR-258](implemented/ADR-258-explore-symbols-on-demand.yaml)
 
 ### `vim-input`
 

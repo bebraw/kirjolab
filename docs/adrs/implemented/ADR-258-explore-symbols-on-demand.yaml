@@ -1,0 +1,19 @@
+adrSchema: 1
+id: ADR-258
+title: Explore Kirjolab symbols on demand
+status: implemented
+date: 2026-12-22
+rules:
+  - id: symbol-navigation
+    answers:
+      policy: optional-local-index
+    evidence:
+      - scripts/explore-symbol.test.mjs
+context: |-
+  Following a citation from the parser to the workspace preview requires both symbol references and import relationships. Repeated queries can spend time loading the compiler for unchanged files.
+decision: |-
+  Use the existing TypeScript compiler API on Fallow's JavaScript and TypeScript inventory. Show the Fallow import trace separately. Keep live navigation available in every checkout. Allow contributors to enable a disposable SQLite index for declarations and reference locations. Invalidate the snapshot on source changes.
+consequences: |-
+  Repeated lookups can skip compiler startup. A change discards all reference sets. The inventory excludes generated declarations and does not model every runtime call. Project type checks, tests and the existing pre-push diagnostics retain their roles.
+alternatives: |-
+  A separate graph service can support broader queries but adds installation and maintenance. Text search alone cannot distinguish shadowed bindings.
