@@ -1,0 +1,19 @@
+adrSchema: 1
+id: ADR-259
+title: Scope temporary dependency overrides to development tools
+status: implemented
+date: 2026-12-22
+rules:
+  - id: development-tool-overrides
+    answers:
+      policy: scoped-and-tested
+    evidence:
+      - scripts/local-ci-dependencies.test.mjs
+context: |-
+  Stryker core and Local CI still request minimatch 10. Local CI's mock server also requests Zod 3. The affected release lines have no patched versions for the reported advisories. The production dependency audit is clean.
+decision: |-
+  Pin minimatch 11.0.21 under Stryker core, run-local-ci and dtu-github-actions. Resolve Zod under dtu-github-actions to Kirjolab's existing direct Zod pin. Keep production dependencies and audit thresholds unchanged. Remove each override when its parent accepts a patched version and the resolved graph passes verification.
+consequences: |-
+  These versions cross upstream major-version ranges. Exercise workflow matching and mock-server configuration in tooling tests. Verify Stryker's file selection with a targeted mutation run. Recheck both audits after a clean install.
+alternatives: |-
+  A global override would affect unrelated consumers. Downgrading Stryker would undo the supported runner baseline. Removing the optional Local CI runner would change the contributor workflow.

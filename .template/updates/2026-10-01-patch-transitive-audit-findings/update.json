@@ -7,16 +7,21 @@
   "adrs": [
     "docs/adrs/implemented/ADR-245-override-vulnerable-mcp-client-peers.yaml",
     "docs/adrs/implemented/ADR-247-retire-mcp-peer-overrides.yaml",
-    "docs/adrs/implemented/ADR-253-use-the-mcp-sdk-handler-directly.yaml"
+    "docs/adrs/implemented/ADR-253-use-the-mcp-sdk-handler-directly.yaml",
+    "docs/adrs/implemented/ADR-259-scope-development-tool-overrides.yaml"
   ],
   "touches": [
     "package.json",
     "package-lock.json",
+    "worker-configuration.d.ts",
+    "vitest.workers.config.mts",
+    "scripts/local-development.test.mjs",
+    "scripts/local-ci-dependencies.test.mjs",
     "scripts/research-corpus.test.mjs",
     "src/research-corpus/",
     "docs/",
     "specs/",
     "ARCHITECTURE.md"
   ],
-  "checks": ["npm run security:audit", "npm run ci:local"]
+  "checks": ["npm ci", "npm audit", "npm run security:audit", "npm run ci:local"]
 }

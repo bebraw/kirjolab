@@ -20,11 +20,12 @@ failures quickly during normal development.
 - **Workers storage isolation:** storage is isolated between test files;
   independent scenarios within a file use distinct resource identities or
   explicit fixture setup and cleanup because their storage is shared
+- **Workers concurrency:** run at most four isolated test files concurrently to limit startup contention while retaining the default timeout.
 - **Affected guardrails:** `npm run quality:affected`
 - **Browser gate:** `npm run e2e`
-- **Browser Worker runtime:** Wrangler `4.161.0`, including the upstream
+- **Browser Worker runtime:** Wrangler `4.176.2`, including the upstream
   `wrangler dev` EPIPE fix documented in ADR-009
-- **Workers test integration:** `@cloudflare/vitest-plugin` `1.8.1` with Vitest
+- **Workers test integration:** `@cloudflare/vitest-plugin` `1.13.2` with Vitest
   and V8 coverage `5.1.0`, satisfying the plugin's `^4.1.0 || ^5.0.0` peer
   requirement while retaining separate Node and Workers test projects
 - **Browser discovery failure policy:** Playwright must fail when the canonical
@@ -114,6 +115,7 @@ failures quickly during normal development.
   release-manifest Node.js runtime into the GitHub runner tool cache before
   restoring `package.json#engines.node` as the active repository runtime
 - **Codebase diagnostics config:** `.fallowrc.json`
+- **Development dependency compatibility:** While [ADR-259](../../docs/adrs/implemented/ADR-259-scope-development-tool-overrides.yaml) applies, exercise Local CI path and branch filters, mock-server defaults, port coercion and URL rejection in `scripts/local-ci-dependencies.test.mjs`. Keep the targeted mutation check for Stryker selection. Verify both whole-tree and production audits on dependency refreshes.
 - **Symbol navigation:** `npm run diagnostics:explore -- [file:]symbol` in `scripts/explore-symbol.mjs` combines TypeScript references from `scripts/explore-project.mjs` with live Fallow traces. `scripts/explore-index.mjs` owns disposable storage. [ADR-258](../../docs/adrs/implemented/ADR-258-explore-symbols-on-demand.yaml)
 - **Formatting ownership exclusions:** duplicated `.github/skills/` content and
   vendored `.codex/skills/**/references/`
