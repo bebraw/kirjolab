@@ -1,4 +1,5 @@
 import { cloudflareTest } from "@cloudflare/vitest-plugin";
+import { availableParallelism } from "node:os";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
@@ -16,6 +17,8 @@ export default defineConfig({
     }),
   ],
   test: {
+    // Concurrent workerd startup can exhaust the first test's timeout.
+    maxWorkers: Math.min(4, availableParallelism()),
     include: ["src/**/*.workers.test.ts"],
   },
 });

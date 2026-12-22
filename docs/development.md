@@ -521,7 +521,8 @@ Durable Object integration tests use the separate
 test-only types through `tsconfig.workers-test.json`. Run them with
 `npm run test:workers`; the Cloudflare Vitest integration starts a local
 `workerd` runtime with remote binding sessions disabled. The project pins
-`@cloudflare/vitest-plugin` 1.13.2 alongside Vitest 5.1.0. Storage is
+`@cloudflare/vitest-plugin` 1.13.2 alongside Vitest 5.1.0. Up to four test files
+run concurrently to keep Worker startup within the default timeout. Storage is
 [isolated between test files](https://developers.cloudflare.com/workers/testing/vitest-integration/isolation-and-concurrency/).
 Tests within a file share storage; independent scenarios must use distinct
 resource identities or explicit fixture setup and cleanup. Tests can use

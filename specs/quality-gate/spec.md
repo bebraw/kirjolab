@@ -20,6 +20,7 @@ failures quickly during normal development.
 - **Workers storage isolation:** storage is isolated between test files;
   independent scenarios within a file use distinct resource identities or
   explicit fixture setup and cleanup because their storage is shared
+- **Workers concurrency:** run at most four isolated test files concurrently to limit startup contention while retaining the default timeout.
 - **Affected guardrails:** `npm run quality:affected`
 - **Browser gate:** `npm run e2e`
 - **Browser Worker runtime:** Wrangler `4.176.2`, including the upstream
