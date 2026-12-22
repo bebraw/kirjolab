@@ -322,6 +322,12 @@ deployment-diagnostics:
       question: How can someone identify the running Worker deployment separately from the browser shell?
       options:
         health-version-and-shell-fingerprint: Read deployment metadata from the uncached health response and display it alongside the shell fingerprint. When deployment metadata is unavailable, retain the shell fingerprint and report the local state.
+development-tool-overrides:
+  questions:
+    policy:
+      question: How are the temporary Stryker and Local CI security overrides constrained?
+      options:
+        scoped-and-tested: Scope minimatch and Zod overrides to affected development tools. Check workflow filters, mock-server configuration, mutation selection and both audits. Retire each override when its parent supports patched versions.
 discovered-work-identity:
   questions:
     policy:

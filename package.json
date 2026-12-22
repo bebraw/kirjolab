@@ -13,9 +13,19 @@
     }
   },
   "overrides": {
+    "@stryker-mutator/core": {
+      "minimatch": "11.0.21"
+    },
+    "dtu-github-actions": {
+      "minimatch": "11.0.21",
+      "zod": "$zod"
+    },
     "fast-uri": "3.1.9",
     "postcss": {
       "nanoid": "3.3.20"
+    },
+    "run-local-ci": {
+      "minimatch": "11.0.21"
     },
     "typed-rest-client": {
       "qs": "6.17.1"
@@ -150,7 +160,7 @@
     "worker:types:corpus:check": "CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false wrangler types research-corpus-configuration.d.ts --check --config wrangler.corpus.jsonc --env-interface ResearchCorpusBindings --include-runtime false --strict-vars false"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "1.8.1",
+    "@cloudflare/vitest-plugin": "1.13.2",
     "@codemirror/autocomplete": "6.20.4",
     "@codemirror/commands": "6.11.1",
     "@codemirror/lang-markdown": "6.5.2",
@@ -176,7 +186,7 @@
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "typescript-7": "npm:typescript@7.0.2",
     "vitest": "5.1.0",
-    "wrangler": "4.161.0",
+    "wrangler": "4.176.2",
     "y-codemirror.next": "0.3.6",
     "y-protocols": "1.0.7"
   },

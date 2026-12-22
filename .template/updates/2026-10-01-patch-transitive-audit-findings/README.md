@@ -11,6 +11,12 @@ These releases fix URI authority parsing, HTTP parsing and rendering, and IP
 address classification issues. They retain the installed major versions and
 satisfy their parent dependencies' existing constraints.
 
+## December 22: Patch development tooling
+
+Apply this supplement manually only to matching dependency trees. Use `npm ls cross-spawn minimatch ws zod` to identify the parents. Kirjolab pairs Wrangler 4.176.2 and `@cloudflare/vitest-plugin` 1.13.2 on Miniflare 5.20261217.1 and refreshes `cross-spawn` and `ws` within compatible ranges. Regenerate Worker types with the new Wrangler.
+
+For Stryker 10.1.1 and Local CI 0.18.1, review [ADR-259](../../../docs/adrs/implemented/ADR-259-scope-development-tool-overrides.yaml) before adopting any major-version override. Prefer patched upstream ranges when available. Run `npm ci`, both audits, the Local CI compatibility tests, mutation selection and the full gate. Keep the existing update ID.
+
 ## November 18: Remove An Unneeded Agents MCP Wrapper
 
 For projects whose only Agents import is the stateless MCP wrapper, inspect

@@ -33,10 +33,10 @@ runner remains available for optional workflow and Linux-container parity.
 - Start a Docker runtime before running optional container Local CI.
 - Install the GitHub Actions runner image once with `docker pull ghcr.io/actions/actions-runner:latest`.
 
-Dependency refreshes must honor declared peer requirements. The November 2026
+Dependency refreshes must honor declared peer requirements. The December 2026
 baseline uses Node 24.22.1 with Node declarations 24.19.2 and retains the npm 11
-policy. `@cloudflare/vitest-plugin` 1.8.1 accepts Vitest `^4.1.0 || ^5.0.0`,
-so Vitest and V8 coverage now advance together to 5.1.0. Keep Node declarations
+policy. `@cloudflare/vitest-plugin` 1.13.2 accepts Vitest `^4.1.0 || ^5.0.0`.
+Vitest and V8 coverage stay at 5.1.0. Keep Node declarations
 on the supported Node 24 major, inspect peer requirements before subsequent
 upgrades, and do not use forced installs to bypass them. See the dated
 amendment in [ADR-052](./adrs/implemented/ADR-052-test-durable-objects-in-workers-runtime.yaml).
@@ -60,11 +60,16 @@ then run the production audit, type checks, MCP contract tests, Workers tests,
 full native CI, and production dry run. See
 [ADR-253](./adrs/implemented/ADR-253-use-the-mcp-sdk-handler-directly.yaml).
 
-`picomatch@4.0.7` remains in development-only tooling. As of November 18,
-[GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) has no
-patched release, so a whole-graph `npm audit` still reports that advisory.
-The required production audit remains unchanged and reports zero findings.
-Recheck upstream releases before accepting untrusted glob patterns in tooling.
+The December 22 refresh pairs Wrangler 4.176.2 with the Workers Vitest plugin
+on Miniflare 5.20261217.1. It also updates `cross-spawn` to 7.1.2 and `ws`
+to 8.23.1. Both `npm audit` and `npm run security:audit` reported zero findings
+after `npm ci`. Recheck both when refreshing the lockfile.
+
+Stryker and Local CI still request minimatch 10. The Local CI mock server also
+requests Zod 3. See [ADR-259](./adrs/implemented/ADR-259-scope-development-tool-overrides.yaml)
+for the temporary parent-specific overrides. When upgrading those tools, try
+removing the corresponding overrides, then check `npm ls minimatch zod`,
+the audits, Local CI filter and configuration tests, and a targeted mutation run.
 
 The repo pins CLI tooling in `devDependencies`, including Wrangler for Cloudflare-based experiments. Prefer invoking those tools through `npx` or repo scripts so the project version is used instead of a global install.
 
@@ -516,7 +521,7 @@ Durable Object integration tests use the separate
 test-only types through `tsconfig.workers-test.json`. Run them with
 `npm run test:workers`; the Cloudflare Vitest integration starts a local
 `workerd` runtime with remote binding sessions disabled. The project pins
-`@cloudflare/vitest-plugin` 1.8.1 alongside Vitest 5.1.0. Storage is
+`@cloudflare/vitest-plugin` 1.13.2 alongside Vitest 5.1.0. Storage is
 [isolated between test files](https://developers.cloudflare.com/workers/testing/vitest-integration/isolation-and-concurrency/).
 Tests within a file share storage; independent scenarios must use distinct
 resource identities or explicit fixture setup and cleanup. Tests can use

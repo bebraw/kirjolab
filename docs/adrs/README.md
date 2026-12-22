@@ -48,6 +48,7 @@ No accepted-but-unimplemented ADRs.
 
 | ADR                                                                                         | Status               | Summary                                                                                                         |
 | ------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------- |
+| [ADR-259](./implemented/ADR-259-scope-development-tool-overrides.yaml)                      | Implemented          | Limit temporary minimatch and Zod overrides to the affected development tools.                                  |
 | [ADR-258](./implemented/ADR-258-explore-symbols-on-demand.yaml)                             | Implemented          | Explore symbols with TypeScript and Fallow, with optional local SQLite indexing.                                |
 | [ADR-257](./implemented/ADR-257-store-canonical-yaml-decisions.yaml)                        | Implemented          | Author and query one YAML record per decision in the existing lifecycle directories.                            |
 | [ADR-256](./implemented/ADR-256-use-pdfjs-viewer-components.yaml)                           | Implemented          | Delegate paper layout, zoom, and page rendering to PDF.js viewer components under Kirjolab's evidence tools.    |
@@ -653,6 +654,14 @@ Current decision [ADR-183](implemented/ADR-183-report-deployment-and-shell-diagn
 - How can someone identify the running Worker deployment separately from the browser shell? — Read deployment metadata from the uncached health response and display it alongside the shell fingerprint. When deployment metadata is unavailable, retain the shell fingerprint and report the local state.
 
 History [ADR-183](implemented/ADR-183-report-deployment-and-shell-diagnostics.yaml)
+
+### `development-tool-overrides`
+
+Current decision [ADR-259](implemented/ADR-259-scope-development-tool-overrides.yaml) · [Verification](../../scripts/local-ci-dependencies.test.mjs)
+
+- How are the temporary Stryker and Local CI security overrides constrained? — Scope minimatch and Zod overrides to affected development tools. Check workflow filters, mock-server configuration, mutation selection and both audits. Retire each override when its parent supports patched versions.
+
+History [ADR-259](implemented/ADR-259-scope-development-tool-overrides.yaml)
 
 ### `discovered-work-identity`
 

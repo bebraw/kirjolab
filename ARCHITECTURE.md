@@ -2177,6 +2177,7 @@ Use this file for global constraints. Use feature specs under `specs/` for domai
   overrides. Validate graph changes through the production audit, TypeScript,
   MCP contracts, Workers tests, and native CI. See
   [ADR-247](docs/adrs/implemented/ADR-247-retire-mcp-peer-overrides.yaml).
+- Scope temporary minimatch and Zod overrides to the affected development tools. Recheck upstream support when those parents change. [ADR-259](docs/adrs/implemented/ADR-259-scope-development-tool-overrides.yaml)
 - Keep `npm audit` as the full-tree runtime dependency gate and fail closed
   locally and on pushes to `main`. Pull-request CI may accept only an exhausted,
   recognized npm registry transport failure after the same job has passed
