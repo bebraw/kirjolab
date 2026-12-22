@@ -1300,6 +1300,12 @@ svg-project-images:
       options:
         reject-svg: Accept the supported bounded raster formats and reject SVG.
         validate-inert-svg: Accept a bounded inert SVG after validating the entire object. Reject active and external content and serve accepted SVGs under a restrictive sandbox policy.
+symbol-navigation:
+  questions:
+    policy:
+      question: How can contributors explore declarations and references without mandatory project state?
+      options:
+        optional-local-index: Run diagnostics:explore live by default. Only diagnostics:index creates a disposable local index. Refresh it on source changes and fall back to live lookup if unavailable.
 tablet-workspace-surfaces:
   questions:
     policy:

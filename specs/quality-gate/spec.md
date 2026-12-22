@@ -114,6 +114,7 @@ failures quickly during normal development.
   release-manifest Node.js runtime into the GitHub runner tool cache before
   restoring `package.json#engines.node` as the active repository runtime
 - **Codebase diagnostics config:** `.fallowrc.json`
+- **Symbol navigation:** `npm run diagnostics:explore -- [file:]symbol` in `scripts/explore-symbol.mjs` combines TypeScript references from `scripts/explore-project.mjs` with live Fallow traces. `scripts/explore-index.mjs` owns disposable storage. [ADR-258](../../docs/adrs/implemented/ADR-258-explore-symbols-on-demand.yaml)
 - **Formatting ownership exclusions:** duplicated `.github/skills/` content and
   vendored `.codex/skills/**/references/`
 - **Formatting cache:** content-based results under ignored `.cache/prettier`
@@ -299,6 +300,8 @@ failures quickly during normal development.
 - `npm run mutation:report` must summarize the latest JSON report without
   starting Stryker or writing a second persisted report.
 - Fallow diagnostics must use `--no-cache` in repo scripts so normal diagnostic runs do not create a persistent `.fallow/` cache.
+- Navigation prefers exact exports, then local declarations. Resolve wildcard re-exports, list ambiguous targets and suggest up to ten partial matches. Separate compiler references from syntactic import evidence. Limit each direction to eight files or edges and each source lookup to three lines of up to 180 characters.
+- Only `npm run diagnostics:index` creates `.fallow/navigation.sqlite`. Store declaration metadata and lazy reference locations without source bodies. Invalidate on inventory, content, runtime, lockfile or compiler adapter changes. Keep `--status` read-only and `--clear` scoped to that database. Reject linked paths and invalid cached locations. Fall back to live lookup when storage is unavailable. Neither CI nor pre-push requires an index.
 - Fallow type-aware diagnostics must use the explicit root, browser, and
   Workers-test TypeScript projects with best-effort completeness, must remain
   advisory, and must not replace the repository's TypeScript compiler checks.

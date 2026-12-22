@@ -39,6 +39,7 @@ copying unrelated starter structure.
   `2026-09-04-bound-npm-audit-retries` dependency-audit fallback
 - **Current backfilled update registry:** directories containing
   `.template/updates/*/update.json`
+- **Symbol navigation:** `2026-12-22-explore-exports` from `vibe-template` revision `7bcbfb2` uses Kirjolab's pinned Fallow and TypeScript tools. See [ADR-258](../../docs/adrs/implemented/ADR-258-explore-symbols-on-demand.yaml) and the [quality gate contract](../quality-gate/spec.md).
 
 ### Anti-Patterns
 

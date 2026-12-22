@@ -78,7 +78,8 @@
       "2026-10-01-patch-transitive-audit-findings",
       "2026-10-02-dependency-refresh",
       "2026-11-12-dependency-refresh",
-      "2026-11-30-canonical-yaml-adrs"
+      "2026-11-30-canonical-yaml-adrs",
+      "2026-12-22-explore-exports"
     ]
   },
   "scripts": {
@@ -101,6 +102,8 @@
     "dev:worker": "KIRJOLAB_BROWSER_SHELL_MODE=development CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false HOME=$PWD wrangler dev --local --ip 127.0.0.1 --port 8787 --var AUTH_MODE:local --inspector-ip 127.0.0.1 --inspector-port 9229 --log-level error --show-interactive-dev-session=false",
     "diagnostics:codebase": "npm run diagnostics:readability && npm run diagnostics:type-aware && npm run diagnostics:health",
     "diagnostics:dependencies": "node ./scripts/report-dependency-costs.mjs",
+    "diagnostics:explore": "node ./scripts/explore-symbol.mjs",
+    "diagnostics:index": "node ./scripts/explore-symbol.mjs --index",
     "diagnostics:pdf-references": "node ./scripts/run-pdf-reference-quality-report.mjs",
     "diagnostics:citation-providers": "node ./scripts/run-citation-provider-diagnostics.mjs",
     "diagnostics:health": "fallow health --score --hotspots --targets --type-aware --type-coupling --quiet --no-cache",
